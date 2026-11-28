@@ -16,8 +16,8 @@ window.PROJECTS = [
     "Mapping Hull’s connections, population and green space on both sides of the river",
     "Collages asking two simple questions: what makes Hull recognisable, and what makes it a healthier place to live?"
   ],
-  pages: ['hero/infra', 'infra-3-1-01', 'infra-3-1-04', 'infra-3-1-06', 'infra-3-1-10', 'infra-3-1-16'],
-  files: [['INFRA 3.1 portfolio (PDF, 6 MB)', '1ADBO2xGBfdx6wDXXKmnqqbKu8MmszjLB', 'pdf/infra-3-1-hull.pdf']]
+  pages: ['hero/infra', 'infra-3-1-01', 'infra-3-1-03', 'infra-3-1-04', 'infra-3-1-05', 'infra-3-1-06', 'infra-3-1-07', 'infra-3-1-08', 'infra-3-1-09', 'infra-3-1-10', 'infra-3-1-11', 'infra-3-1-12', 'infra-3-1-18'],
+  files: [['INFRA 3.1 portfolio (PDF, 8 MB)', '1ADBO2xGBfdx6wDXXKmnqqbKu8MmszjLB', 'pdf/infra-3-1-hull.pdf']]
 },
 {
   id: 'cafe-factory', group: 'feature', ghost: 'Cafe Factory',
