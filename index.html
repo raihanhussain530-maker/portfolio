@@ -138,9 +138,9 @@ h1,h2,h3{font-family:var(--serif);font-weight:500;letter-spacing:-.018em;margin:
 .card:hover{text-decoration:none}
 .card:active,html.js .card.rv.in:active{scale:.98}
 .card .more span{background:linear-gradient(currentColor,currentColor) 0 100%/0 1.5px no-repeat;padding-bottom:2px;transition:background-size .4s var(--ease-out)}
-@media(hover:hover) and (pointer:fine){html.js .card.rv.in:hover,.card:hover{scale:1.025;border-color:var(--gline);box-shadow:0 34px 70px rgba(0,0,0,.42),0 0 0 1px rgba(226,182,91,.18)}.card:hover::after,.duo .tile:hover::after,.journey li:hover::after{opacity:1}.card:hover .pic img{transform:scale(1.06)}.card:hover .more .ar{animation:nudge 1s var(--ease-out) infinite}.card:hover .more span{background-size:100% 1.5px}.card:hover .pic.type{filter:brightness(1.1)}}
+@media(hover:hover) and (pointer:fine){html.js .card.rv.in:hover,.card:hover{scale:1.025;border-color:var(--gline);box-shadow:0 34px 70px rgba(0,0,0,.42),0 0 0 1px rgba(226,182,91,.18)}.card:hover::after,.duo .tile:hover::after,.journey li:hover::after{opacity:1}.card:hover .pic{--isc:1.07}.card:hover .more .ar{animation:nudge 1s var(--ease-out) infinite}.card:hover .more span{background-size:100% 1.5px}.card:hover .pic.type{filter:brightness(1.1)}}
 .card .pic{aspect-ratio:4/3;background:#fff;overflow:hidden}
-.card .pic img{width:100%;height:100%;object-fit:cover;transition:transform .7s var(--ease-out),scale 1.4s var(--ease-in)}
+.card .pic img{width:100%;height:100%;object-fit:cover}
 html.js .card.rv .pic img{scale:1.08}
 html.js .card.rv.in .pic img{scale:1}
 .card .pic.contain img{object-fit:contain;padding:10px}
@@ -235,14 +235,27 @@ html.js .sp[data-dir=up]:not(.in) .ch{transform:translate3d(0,-.62em,0) rotate(-
 .hero h1 .hsh .w>span{background:none;color:transparent;text-shadow:0 .05em .12em rgba(4,22,26,.42)}
 .hero h1 .w>span{color:transparent;background:linear-gradient(180deg,#ffffff 0%,#f6fffa 38%,rgba(216,247,231,.74) 100%);-webkit-background-clip:text;background-clip:text;padding:.16em .03em .14em;margin:-.16em -.03em -.14em}
 .tile .sub,.head h2>span,.hero .sub{text-shadow:0 1px 18px rgba(4,22,26,.35)}
-/* Art Deco sun: soft golden rays from the top, slowly turning, swelling as the tile comes into view */
-.sun{position:absolute;left:50%;top:-2%;width:0;height:0;z-index:0;pointer-events:none;opacity:var(--so,.8)}
-.sun i{position:absolute;left:-320px;top:-320px;width:640px;height:640px;border-radius:50%;will-change:transform;-webkit-mask:radial-gradient(closest-side,#000 4%,rgba(0,0,0,.42) 30%,rgba(0,0,0,.12) 52%,transparent 72%);mask:radial-gradient(closest-side,#000 4%,rgba(0,0,0,.42) 30%,rgba(0,0,0,.12) 52%,transparent 72%)}
-.sun .r1{background:repeating-conic-gradient(from 0deg,rgba(245,220,154,.13) 0deg 1.6deg,rgba(245,220,154,0) 3.4deg 10deg);transform:scale(var(--sk,3));animation:sunspin 140s linear infinite}
-.sun .r2{background:repeating-conic-gradient(from 3deg,rgba(255,238,196,.07) 0deg .9deg,rgba(255,238,196,0) 2.2deg 6.5deg);transform:scale(calc(var(--sk,3) * 1.18));animation:sunspin 210s linear infinite reverse}
-.sun b{position:absolute;left:-260px;top:-260px;width:520px;height:520px;border-radius:50%;background:radial-gradient(closest-side,rgba(255,228,168,.34),rgba(226,182,91,.10) 48%,rgba(226,182,91,0) 78%);transform:scale(calc(var(--sk,3) * .55));will-change:transform}
+/* Golden sun: soft rays shining down from the top of a section, two layers turning slowly in opposite
+   directions, swelling forward as the section reaches the middle of the screen. Pre-drawn ray images,
+   so several can run at once without slowing scrolling. */
+.sunbox{position:absolute;left:0;right:0;top:0;height:var(--sh,100%);overflow:hidden;pointer-events:none;z-index:0}
+.sun{position:absolute;left:var(--sx,50%);top:var(--sy,-2%);width:0;height:0;opacity:var(--so,.8)}
+.sun i{position:absolute;left:-320px;top:-320px;width:640px;height:640px;background:url(img/rays.png) center/100% 100% no-repeat;transform:scale(var(--sk,3));animation:sunspin 160s linear infinite}
 @keyframes sunspin{to{rotate:360deg}}
-.sun:not(.on) i{animation-play-state:paused}
+.sunbox:not(.on) .sun{display:none}
+.has-sun{position:relative;isolation:isolate}
+.has-sun>.sunbox{z-index:-1;--sh:min(1150px,125vh)}
+.has-sun>.sunbox .sun{--sx:max(200px,calc((100vw - 1240px) / 2 + 300px))}
+.about.has-sun>.sunbox .sun{--sx:30%}
+.hero .hsun{animation:sunIn 2.6s var(--ease-out) .15s both}
+.hero .hsun .sun{--sy:-6%}
+.cn-in .sunbox .sun{--sy:-12%}
+@keyframes sunIn{from{opacity:0;transform:translateY(-5%) scale(.92)}to{opacity:1;transform:none}}
+/* Portfolio images drift a little with the cursor and catch a soft light on hover */
+.shot .frame{position:relative}
+.shot .frame img,.card .pic img{transform:translate3d(var(--ix,0px),var(--iy,0px),0) scale(var(--isc,1));transition:transform .9s var(--ease-out),scale 1.4s var(--ease-in)}
+.shot .frame::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(640px circle at var(--gx,50%) var(--gy,30%),rgba(255,240,205,.16),transparent 45%);opacity:0;transition:opacity .5s ease}
+@media(hover:hover) and (pointer:fine){.shot .frame:hover{--isc:1.045}.shot .frame:hover::after{opacity:1}.card:hover .pic{--isc:1.07}}
 .grid3{max-width:1240px;margin:0 auto;padding:8px max(16px,4vw) 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:20px}
 .quote{max-width:1240px;margin:0 auto 20px;padding:0 max(16px,4vw)}
 .quote blockquote{margin:0;background:radial-gradient(50% 60% at 100% 0%,rgba(226,182,91,.18),transparent 70%),linear-gradient(135deg,rgba(23,63,115,.72) 0%,rgba(18,96,106,.55) 55%,rgba(62,207,160,.30) 100%);color:#fff;border:1px solid rgba(226,182,91,.28);border-radius:28px;padding:clamp(40px,7vw,96px) clamp(24px,6vw,88px);overflow:hidden;position:relative}
@@ -347,6 +360,7 @@ html.js .rv.in,html.js .tile h2.rv.in,html.js .head .rv.in,html.js .quote blockq
 
 <main id="top">
 <section class="hero" id="hero" aria-label="Introduction">
+  <div class="sunbox hsun" aria-hidden="true" data-k="2.0,.95"><div class="sun"><i></i></div></div>
   <div class="hero-copy" id="hero-copy">
     <h1 aria-label="Raihan Hussain"><span class="w" aria-hidden="true"><span style="--d:80ms">Raihan</span></span> <span class="w" aria-hidden="true"><span style="--d:200ms">Hussain</span></span></h1>
     <p class="sub">Architecture student at the Manchester School of Architecture.</p>
@@ -493,17 +507,18 @@ const metaLine = p => [p.unit, p.year].filter(Boolean).join(' · ');
   ];
   /* colour, strength, size, x, y, drift x, drift y, period x (s), period y (s), cursor depth */
   const POOLS = [
-    ['#5CA87C', .52, .40, .22, .16, .15, .11, 27, 21, 1.0],
-    ['#B7E5BA', .13, .30, .36, -.02, .13, .05, 35, 26, .6],
-    ['#0DB8D3', .25, .38, .40, .92, .16, .10, 31, 24, .8],
-    ['#E2B65B', .10, .22, .62, .50, .14, .13, 39, 29, 1.4],
-    ['#1B7FDC', .35, .36, .86, .30, .15, .12, 29, 23, 1.1],
-    ['#288760', .47, .30, .80, .86, .12, .10, 24, 28, .9]
+    ['#5CA87C', .52, .40, .22, .16, .19, .14, 22, 17, 1.0],
+    ['#B7E5BA', .14, .30, .36, -.02, .17, .07, 28, 21, .6],
+    ['#0DB8D3', .26, .38, .40, .92, .20, .13, 25, 19, .8],
+    ['#E2B65B', .11, .22, .62, .50, .18, .16, 31, 23, 1.4],
+    ['#1B7FDC', .36, .36, .86, .30, .19, .15, 23, 18, 1.1],
+    ['#288760', .48, .30, .80, .86, .16, .13, 19, 22, .9]
   ].map(p => [hex(p[0])].concat(p.slice(1)));
   /* aurora ribbons: colour, strength, x, y, length, thickness, tilt, sway, period (s) */
   const RIBBONS = [
-    ['#7fd3a2', .26, .48, .30, .62, .10, -.22, .10, 23],
-    ['#2fc6dc', .18, .58, .60, .58, .08, .16, .12, 31]
+    ['#7fd3a2', .28, .48, .30, .64, .10, -.22, .14, 19],
+    ['#2fc6dc', .20, .58, .60, .60, .08, .16, .16, 25],
+    ['#9fd9ff', .10, .30, .78, .50, .07, -.08, .12, 29]
   ].map(p => [hex(p[0])].concat(p.slice(1)));
   let W = 200, H = 120, last = 0, mx = 0, my = 0, tx = 0, ty = 0;
   const size = () => { H = Math.max(60, Math.min(400, Math.round(200 * innerHeight / Math.max(1, innerWidth)))); cv.width = W; cv.height = H; last = 0; };
@@ -516,7 +531,8 @@ const metaLine = p => [p.unit, p.year].filter(Boolean).join(' · ');
     if (now - last < 32) return; last = now;
     const t = now / 1000, p = window.__bgP || 0;
     mx += (tx - mx) * .05; my += (ty - my) * .05;
-    const wa = Math.max(0, 1 - Math.abs(p - .42) / .3), wv = sm(.6, .9, p), wj = Math.max(0, 1 - wa - wv);
+    const wv = sm(.6, .9, p), breathe = .5 + .5 * Math.sin(t * TAU / 44);
+    const wa = Math.min(1, Math.max(0, 1 - Math.abs(p - .42) / .3) + .24 * breathe * (1 - wv)), wj = Math.max(0, 1 - wa - wv);
     const sum = wj + wa + wv || 1;
     const g = ctx.createLinearGradient(0, 0, W * .14, H);
     for (let i = 0; i < 4; i++) {
@@ -554,8 +570,8 @@ const fine = !!(window.matchMedia && matchMedia('(hover: hover) and (pointer: fi
 
 const tileHTML = (p, cls, ghost) => `
   <section class="tile scene ${cls}" aria-labelledby="t-${p.id}">
+    <div class="sunbox" aria-hidden="true" data-k="${cls.includes('feat') ? '1.75,1.05' : '1.15,.75'}"><div class="sun"><i></i></div></div>
     ${ghost ? `<span class="ghost" aria-hidden="true" data-px="0.16" data-py="0.18">${esc(p.ghost || p.title)}</span>` : ''}
-    ${cls.includes('tc') ? '<div class="sun" aria-hidden="true"><i class="r1"></i><i class="r2"></i><b></b></div>' : ''}
     <div class="copy" data-py="${ghost ? '-0.08' : '-0.04'}">
       ${p.status ? `<p class="badge rv fade">${esc(p.status)}</p>` : ''}
       <p class="meta rv fade" style="--d:40ms">${esc(metaLine(p))}</p>
@@ -633,6 +649,10 @@ const gradFit = () => { for (const el of document.querySelectorAll('.sp.gt')) { 
 gradFit(); addEventListener('resize', () => { clearTimeout(gradFit.t); gradFit.t = setTimeout(gradFit, 120); });
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(gradFit);
 document.querySelectorAll('.journey li').forEach((li, i) => li.classList.add(i % 2 ? 'sr' : 'sl'));
+const SUN = '<div class="sun"><i></i></div>';
+document.querySelectorAll('.head.scene').forEach(hd => { const sec = hd.parentElement; if (sec && !sec.querySelector(':scope > .sunbox')) { sec.classList.add('has-sun'); sec.insertAdjacentHTML('afterbegin', `<div class="sunbox" aria-hidden="true" data-k="1.5,.95">${SUN}</div>`); } });
+{ const ab = document.querySelector('.about'); if (ab) { ab.classList.add('has-sun'); ab.insertAdjacentHTML('afterbegin', `<div class="sunbox" aria-hidden="true" data-k="1.3,.9">${SUN}</div>`); } }
+{ const cn = document.querySelector('.cn-in'); if (cn) cn.insertAdjacentHTML('afterbegin', `<div class="sunbox" aria-hidden="true" data-k="1.1,.6">${SUN}</div>`); }
 
 /* Reveal on scroll */
 /* Plays every time: in when it arrives, out again once it has fully left (from either direction),
@@ -650,13 +670,14 @@ else {
   rvEls.forEach(el => io.observe(el));
 }
 /* Art Deco sun: only spins while on screen */
-if ('IntersectionObserver' in window) { const sio = new IntersectionObserver(es => es.forEach(e => e.target._sun && e.target._sun.classList.toggle('on', e.isIntersecting))); document.querySelectorAll('.sun').forEach(s => sio.observe(s.parentElement) || (s.parentElement._sun = s)); }
+if ('IntersectionObserver' in window) { const sio = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('on', e.isIntersecting)), {rootMargin: '30% 0px 30% 0px'}); document.querySelectorAll('.sunbox').forEach(b => sio.observe(b)); } else document.querySelectorAll('.sunbox').forEach(b => b.classList.add('on'));
 
 /* Scroll depth: hero opens up, big type drifts behind the images, images settle in */
 const hero = document.getElementById('hero'), heroCopy = document.getElementById('hero-copy'), heroMedia = document.getElementById('hero-media'), heroImg = heroMedia.querySelector('img');
 const gn = document.getElementById('gn'), qWords = [...document.querySelectorAll('#qwords .qw')];
 let navScrolled = null;
-const scenes = [...document.querySelectorAll('.scene')].map(el => ({el, cur: null, layers: [...el.querySelectorAll('[data-px],[data-py]')], zoom: el.querySelector('[data-zoom]'), sun: el.querySelector('.sun')}));
+const scenes = [...document.querySelectorAll('.scene')].map(el => ({el, cur: null, layers: [...el.querySelectorAll('[data-px],[data-py]')], zoom: el.querySelector('[data-zoom]')}));
+const suns = [...document.querySelectorAll('.sunbox')].map(b => { const [k0, k1] = (b.dataset.k || '1.9,1.3').split(',').map(Number); return {b, s: b.querySelector('.sun'), k0, k1, cur: null}; });
 let heroCur = null, raf = 0, washCur = null, stCur = null;
 const stText = document.getElementById('st-text'), stBar = document.getElementById('st-bar');
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
@@ -711,15 +732,20 @@ function frame() {
       const y = c * py * Math.min(vh, 900) * -1 * K;
       l.style.transform = `translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,0)`;
     }
-    if (s.sun) {
-      const k = ease(1 - Math.min(1, Math.abs(c)));
-      s.sun.style.setProperty('--sk', (1.9 + 1.3 * k).toFixed(3));
-      s.sun.style.setProperty('--so', (0.35 + 0.65 * k).toFixed(3));
-    }
     if (s.zoom) {
       const z = ease(clamp((1 - c) / 0.8, 0, 1));
       s.zoom.style.transform = `scale(${(1 - 0.14 * K + 0.14 * K * z).toFixed(4)})`;
     }
+  }
+  for (const o of suns) {
+    const r = o.b.getBoundingClientRect();
+    if (r.bottom < -vh * 0.3 || r.top > vh * 1.3) continue;
+    const t = clamp(((r.top + Math.min(r.height, vh) * 0.38) - vh * 0.42) / vh, -1, 1);
+    o.cur = o.cur === null ? t : o.cur + (t - o.cur) * 0.14;
+    if (Math.abs(t - o.cur) > 0.0008) moving = true;
+    const k = ease(1 - Math.min(1, Math.abs(o.cur) * 1.15));
+    o.s.style.setProperty('--sk', (o.k0 + o.k1 * k).toFixed(3));
+    o.s.style.setProperty('--so', (0.3 + 0.7 * k).toFixed(3));
   }
   if (moving) raf = requestAnimationFrame(frame);
 }
@@ -748,8 +774,9 @@ if ('IntersectionObserver' in window) {
 /* Hover interactions for mouse and trackpad users */
 if (fine) {
   const MAG = '.btn, .gn .share-btn, .ctl button, .x, .lb .top button, .lb .bot button, .so';
-  const TILT = '.card', GLOW = '.card, .duo .tile, .journey li';
-  let magEl = null, tiltEl = null, glowEl = null, pend = null, rq = 0;
+  const TILT = '.card', GLOW = '.card, .duo .tile, .journey li', IMGS = '.shot .frame, .card .pic';
+  let magEl = null, tiltEl = null, glowEl = null, imgEl = null, pend = null, rq = 0;
+  const resetImg = el => { if (el) { el.style.removeProperty('--ix'); el.style.removeProperty('--iy'); } };
   const reset = el => { if (el) { el.style.removeProperty('--mx'); el.style.removeProperty('--my'); } };
   const resetTilt = el => { if (el) { el.style.removeProperty('--rx'); el.style.removeProperty('--ry'); } };
   const apply = () => {
@@ -759,6 +786,13 @@ if (fine) {
     if (m !== magEl) { reset(magEl); magEl = m; }
     if (ti !== tiltEl) { resetTilt(tiltEl); tiltEl = ti; }
     glowEl = g;
+    const im = t && t.closest(IMGS);
+    if (im !== imgEl) { resetImg(imgEl); imgEl = im; }
+    if (im) {
+      const r = im.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
+      im.style.setProperty('--ix', (-x * 18).toFixed(1) + 'px'); im.style.setProperty('--iy', (-y * 14).toFixed(1) + 'px');
+      im.style.setProperty('--gx', ((x + 0.5) * 100).toFixed(1) + '%'); im.style.setProperty('--gy', ((y + 0.5) * 100).toFixed(1) + '%');
+    }
     if (m && m.getAttribute('aria-disabled') !== 'true') {
       const r = m.getBoundingClientRect(), s = r.width < 60 ? 5 : 8;
       m.style.setProperty('--mx', (((e.clientX - r.left) / r.width - 0.5) * 2 * s).toFixed(1) + 'px');
@@ -775,7 +809,7 @@ if (fine) {
     }
   };
   document.addEventListener('pointermove', e => { if (e.pointerType !== 'mouse' && e.pointerType !== 'pen') return; pend = e; if (!rq) rq = requestAnimationFrame(apply); }, {passive: true});
-  document.addEventListener('pointerleave', () => { reset(magEl); resetTilt(tiltEl); magEl = tiltEl = null; });
+  document.addEventListener('pointerleave', () => { reset(magEl); resetTilt(tiltEl); resetImg(imgEl); magEl = tiltEl = imgEl = null; });
   addEventListener('blur', () => { reset(magEl); resetTilt(tiltEl); magEl = tiltEl = null; });
 }
 
