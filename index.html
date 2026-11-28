@@ -99,27 +99,33 @@ h1,h2,h3{font-family:var(--serif);font-weight:500;letter-spacing:-.018em;margin:
 .hero .sub{font-size:clamp(21px,2.6vw,32px);line-height:1.2;margin:18px auto 0;max-width:26ch;color:rgba(240,250,246,.9);letter-spacing:-.01em;font-style:italic}
 .hero-media{position:relative;z-index:2;margin:clamp(48px,6vw,80px) 0 0;height:clamp(340px,60vw,860px);overflow:hidden;clip-path:inset(0 var(--hx,5vw) 0 var(--hx,5vw) round var(--hr,28px));will-change:clip-path}
 .hero-media .reel{position:absolute;inset:0;transform:scale(1.1);will-change:transform}
-.hero-media .rs{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.5s cubic-bezier(.65,0,.35,1)}
+.hero-media .rs{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 2s cubic-bezier(.45,.05,.3,1)}
+.hero-media .rs.out{opacity:1;z-index:0}
 .hero-media .rs.on{opacity:1;z-index:1}
-.hero-media .rs.on,.hero-media .rs.out{animation:kenburns 9s cubic-bezier(.33,1,.68,1) both}
+.hero-media .rs.on,.hero-media .rs.out{animation:kenburns 8s cubic-bezier(.33,1,.68,1) both}
 .hero-media .rs:nth-child(even).on,.hero-media .rs:nth-child(even).out{animation-name:kenburns2}
-@keyframes kenburns{from{transform:scale(1.07) translate3d(-1%,0,0)}to{transform:scale(1) translate3d(0,0,0)}}
-@keyframes kenburns2{from{transform:scale(1.07) translate3d(1%,.5%,0)}to{transform:scale(1) translate3d(0,0,0)}}
+@media(min-width:735px){.hero-media .rs.fit{object-fit:contain;box-sizing:border-box;padding:5.5% 9.5%;background:var(--bg,#fff)}}
+@keyframes kenburns{from{transform:scale(1.06) translate3d(-1%,0,0)}to{transform:scale(1) translate3d(0,0,0)}}
+@keyframes kenburns2{from{transform:scale(1.06) translate3d(1%,.5%,0)}to{transform:scale(1) translate3d(0,0,0)}}
+.reel-tag{position:absolute;z-index:3;left:calc(var(--hx,5vw) + clamp(14px,2.2vw,30px));bottom:clamp(14px,2.2vw,28px);display:flex;flex-direction:column;gap:3px;max-width:min(70%,420px);margin:0;padding:9px 15px 10px;border-radius:14px;text-align:left;background:rgba(6,28,26,.6);-webkit-backdrop-filter:blur(14px) saturate(1.3);backdrop-filter:blur(14px) saturate(1.3);border:1px solid rgba(255,255,255,.13);box-shadow:0 8px 30px rgba(0,0,0,.18);color:#fff;pointer-events:none;transition:opacity .7s cubic-bezier(.45,.05,.3,1),filter .7s ease,translate .7s cubic-bezier(.45,.05,.3,1);}
+.reel-tag.swap{opacity:0;filter:blur(6px);translate:0 6px}
+.rt-k{font-size:10.5px;line-height:1.2;letter-spacing:.2em;text-transform:uppercase;color:var(--gold-l);opacity:.92}
+.rt-t{font-size:clamp(15px,1.35vw,19px);line-height:1.2;font-style:italic;letter-spacing:.005em;text-shadow:0 1px 10px rgba(0,0,0,.25)}
 .hero-bar{position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:16px;max-width:calc(100% - 2 * max(16px,6vw));margin:0 auto;padding:16px 0 30px;animation:fadeIn .8s ease 1.4s both}
-.hero-bar .hero-cap{padding:0;text-align:left;transition:opacity .35s ease,translate .35s ease}
+.hero-bar .hero-cap{padding:0;text-align:left;transition:opacity .6s ease,translate .6s ease}
 .hero-bar .hero-cap.swap{opacity:0;translate:0 6px}
-.reel-nav{display:flex;align-items:center;gap:6px;flex:none}
-.rn-count{font-size:13px;letter-spacing:.12em;color:var(--mut);margin-right:10px;font-variant-numeric:tabular-nums}
+.reel-nav{display:flex;align-items:center;gap:10px;flex:none}
+.rn-count{font-size:13px;letter-spacing:.12em;color:var(--mut);font-variant-numeric:tabular-nums;min-width:4.6em;text-align:center}
 .rn-count b{color:var(--gold-l);font-weight:600}
-.reel-nav button{position:relative;width:30px;height:24px;border:0;padding:0;background:none;cursor:pointer}
-.reel-nav button::before,.reel-nav button i{content:"";position:absolute;left:0;right:0;top:11px;height:2px;border-radius:2px;background:rgba(255,255,255,.26)}
-.reel-nav button i{background:var(--goldgrad);transform:scaleX(0);transform-origin:left}
-.reel-nav button.done i{transform:scaleX(1);opacity:.55}
-.reel-nav button.on i{animation:reelfill var(--rd,6.5s) linear both}
-.reel-nav.paused button.on i{animation-play-state:paused}
+.rn-track{position:relative;width:clamp(64px,8vw,110px);height:2px;border-radius:2px;background:rgba(255,255,255,.22);overflow:hidden}
+.rn-track i{position:absolute;inset:0;background:var(--goldgrad);transform:scaleX(0);transform-origin:left;animation:reelfill var(--rd,4s) linear both}
+.reel-nav.paused .rn-track i{animation-play-state:paused}
 @keyframes reelfill{to{transform:scaleX(1)}}
-@media(hover:hover) and (pointer:fine){.reel-nav button:hover::before{background:rgba(255,255,255,.55)}}
-@media(max-width:560px){.hero-bar{flex-direction:column;align-items:flex-start;gap:10px}.reel-nav button{width:22px}}
+.rn-btn{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.04);color:var(--gold-l);cursor:pointer;padding:0;transition:background .3s ease,border-color .3s ease,transform .3s cubic-bezier(.34,1.56,.64,1)}
+.rn-btn svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+@media(hover:hover) and (pointer:fine){.rn-btn:hover{background:rgba(255,255,255,.1);border-color:rgba(232,201,138,.5);transform:scale(1.08)}}
+.rn-btn:focus-visible{outline:2px solid var(--gold-l);outline-offset:2px}
+@media(max-width:560px){.hero-bar{flex-direction:column;align-items:flex-start;gap:10px}.reel-tag{padding:7px 12px 8px;border-radius:12px}.rt-k{font-size:9.5px}}
 /* Opening: the name comes into focus letter by letter (after React Bits' BlurText "focus") */
 .hero h1 .hc{display:inline-block;color:transparent;background:linear-gradient(180deg,#ffffff 0%,#f6fffa 38%,rgba(216,247,231,.74) 100%);-webkit-background-clip:text;background-clip:text;padding:.16em .02em .14em;margin:-.16em -.02em -.14em;animation:focusIn 1.5s cubic-bezier(.16,1,.3,1) calc(240ms + var(--i) * 62ms) both}
 @keyframes focusIn{0%{opacity:0;filter:blur(18px);transform:scale(1.22) translateY(.06em)}55%{opacity:.92;filter:blur(1.5px);transform:scale(.995)}100%{opacity:1;filter:blur(0);transform:none}}
@@ -390,8 +396,16 @@ html.js .rv.in,html.js .tile h2.rv.in,html.js .head .rv.in,html.js .quote blockq
     <p class="sub">Architecture student at the Manchester School of Architecture.</p>
     <div class="links"><a class="btn" href="#studio">Explore the work<svg class="ar" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="btn line" href="#hull">Latest project</a></div>
   </div>
-  <figure class="hero-media" id="hero-media"><div class="reel" id="reel"><img class="rs on" src="img/hero/cafe-window.jpg" srcset="img/hero/cafe-window-sm.jpg 1200w, img/hero/cafe-window.jpg 2400w" sizes="100vw" alt="Render looking through trees into the glazed café of Cafe Factory, with exposed brick, café tables inside and white chairs on the lawn" width="2400" height="1350" data-cap="Cafe Factory, Studio 2.2. Rendered in Lumion." fetchpriority="high"><img class="rs" data-src="img/hero/reel/cafe-roofline.jpg" data-srcset="img/hero/reel/cafe-roofline-sm.jpg 1280w, img/hero/reel/cafe-roofline.jpg 2400w" sizes="100vw" alt="Render looking up at the brick sawtooth roofline of Cafe Factory, with tall arched windows and trees" data-cap="Cafe Factory, Studio 2.2. The sawtooth roofline, ray traced in Lumion." decoding="async"><img class="rs" data-src="img/hero/reel/castlefield-lab.jpg" data-srcset="img/hero/reel/castlefield-lab-sm.jpg 1280w, img/hero/reel/castlefield-lab.jpg 2400w" sizes="100vw" alt="Rendered elevation of the hydrologist lab in Castlefield, with arched openings, a lattice screen and the canal in front" data-cap="Castlefield Lab & Community, Studio 2.1. The hydrologist lab from the canal." decoding="async"><img class="rs" data-src="img/hero/reel/cafe-sawtooth.jpg" data-srcset="img/hero/reel/cafe-sawtooth-sm.jpg 1280w, img/hero/reel/cafe-sawtooth.jpg 2400w" sizes="100vw" alt="Render of Cafe Factory’s brick gables with circular windows and arched glazing among trees" data-cap="Cafe Factory, Studio 2.2. Circular rooflights above the arches." decoding="async"><img class="rs" data-src="img/hero/reel/castlefield-water.jpg" data-srcset="img/hero/reel/castlefield-water-sm.jpg 1280w, img/hero/reel/castlefield-water.jpg 2400w" sizes="100vw" alt="Rendered elevation of the Castlefield central water feature, a fountain and stepped lawn in front of red-brick mills" data-cap="Castlefield Lab & Community, Studio 2.1. The central water feature." decoding="async"><img class="rs" data-src="img/hero/reel/castlefield-amphitheatre.jpg" data-srcset="img/hero/reel/castlefield-amphitheatre-sm.jpg 1280w, img/hero/reel/castlefield-amphitheatre.jpg 2400w" sizes="100vw" alt="Rendered aerial view of a curved timber boardwalk, stepped amphitheatre and fountains on the Castlefield canal basin" data-cap="Castlefield Lab & Community, Studio 2.1. The amphitheatre and boardwalk." decoding="async"></div></figure>
-  <div class="hero-bar"><p class="hero-cap" id="hero-cap" aria-live="polite">Cafe Factory, Studio 2.2. Rendered in Lumion.</p><div class="reel-nav" id="reel-nav" aria-label="Featured renders"><span class="rn-count"><b id="rn-i">01</b> / 06</span><button type="button" aria-label="Render 1 of 6" aria-current="true" class="on"><i></i></button><button type="button" aria-label="Render 2 of 6"><i></i></button><button type="button" aria-label="Render 3 of 6"><i></i></button><button type="button" aria-label="Render 4 of 6"><i></i></button><button type="button" aria-label="Render 5 of 6"><i></i></button><button type="button" aria-label="Render 6 of 6"><i></i></button></div></div>
+  <figure class="hero-media" id="hero-media"><div class="reel" id="reel"><img class="rs" data-src="img/hero/cafe-window.jpg" data-srcset="img/hero/cafe-window-sm.jpg 1200w, img/hero/cafe-window.jpg 2400w" sizes="100vw" alt="Render looking through trees into the glazed café of Cafe Factory, with exposed brick, café tables inside and white chairs on the lawn" width="2400" height="1350" data-p="cafe" data-t="Cafe Factory" data-k="Studio 2.2 · BA2" data-cap="Cafe Factory, Studio 2.2. Rendered in Lumion." decoding="async"><img class="rs" data-src="img/hero/reel/cafe-roofline.jpg" data-srcset="img/hero/reel/cafe-roofline-sm.jpg 1280w, img/hero/reel/cafe-roofline.jpg 2400w" sizes="100vw" alt="Render looking up at the brick sawtooth roofline of Cafe Factory, with tall arched windows and trees" width="2400" height="1168" data-p="cafe" data-t="Cafe Factory" data-k="Studio 2.2 · BA2" data-cap="Cafe Factory, Studio 2.2. The sawtooth roofline, ray traced in Lumion." decoding="async"><img class="rs" data-src="img/hero/reel/cafe-sawtooth.jpg" data-srcset="img/hero/reel/cafe-sawtooth-sm.jpg 1280w, img/hero/reel/cafe-sawtooth.jpg 2400w" sizes="100vw" alt="Render of Cafe Factory’s brick gables with circular windows and arched glazing among trees" width="2400" height="1168" data-p="cafe" data-t="Cafe Factory" data-k="Studio 2.2 · BA2" data-cap="Cafe Factory, Studio 2.2. Circular rooflights above the arches." decoding="async"><img class="rs" data-src="img/hero/reel/castlefield-lab.jpg" data-srcset="img/hero/reel/castlefield-lab-sm.jpg 1280w, img/hero/reel/castlefield-lab.jpg 2400w" sizes="100vw" alt="Rendered elevation of the hydrologist lab in Castlefield, with arched openings, a lattice screen and the canal in front" width="2400" height="1235" data-p="castle" data-t="Castlefield Lab &amp; Community" data-k="Studio 2.1 · BA2" data-cap="Castlefield Lab &amp; Community, Studio 2.1. The hydrologist lab from the canal." decoding="async"><img class="rs" data-src="img/hero/reel/castlefield-water.jpg" data-srcset="img/hero/reel/castlefield-water-sm.jpg 1280w, img/hero/reel/castlefield-water.jpg 2400w" sizes="100vw" alt="Rendered elevation of the Castlefield central water feature, a fountain and stepped lawn in front of red-brick mills" width="2400" height="1201" data-p="castle" data-t="Castlefield Lab &amp; Community" data-k="Studio 2.1 · BA2" data-cap="Castlefield Lab &amp; Community, Studio 2.1. The central water feature." decoding="async"><img class="rs" data-src="img/hero/reel/castlefield-amphitheatre.jpg" data-srcset="img/hero/reel/castlefield-amphitheatre-sm.jpg 1280w, img/hero/reel/castlefield-amphitheatre.jpg 2400w" sizes="100vw" alt="Rendered aerial view of a curved timber boardwalk, stepped amphitheatre and fountains on the Castlefield canal basin" width="2400" height="1201" data-p="castle" data-t="Castlefield Lab &amp; Community" data-k="Studio 2.1 · BA2" data-cap="Castlefield Lab &amp; Community, Studio 2.1. The amphitheatre and boardwalk." decoding="async"><img class="rs fit" data-src="img/hero/reel/hull-elevation.jpg" data-srcset="img/hero/reel/hull-elevation-sm.jpg 1280w, img/hero/reel/hull-elevation.jpg 2400w" sizes="100vw" alt="Dark rendered elevation of a glazed civic building with a folded roof, trees and figures in the street" width="2400" height="1600" data-p="hull" data-t="A Healthier Hull" data-k="Studio 3.1 · BA3" data-cap="A Healthier Hull, Studio 3.1. A rendered elevation from the waterfront scheme." style="--bg:#000" decoding="async"><img class="rs" data-src="img/hero/reel/habitat-microhome.jpg" data-srcset="img/hero/reel/habitat-microhome-sm.jpg 1280w, img/hero/reel/habitat-microhome.jpg 1920w" sizes="100vw" alt="Bright orange hexagonal microhome on stilts, photomontaged over the Rochdale Canal with brick buildings and autumn trees behind" width="1920" height="1080" data-p="habitat" data-t="Habitat Artefacts" data-k="Studio 1.1 · BA1" data-cap="Habitat Artefacts, Studio 1.1. The hexagonal microhome, photomontaged over the Rochdale Canal." decoding="async"><img class="rs" data-src="img/hero/reel/community-section.jpg" data-srcset="img/hero/reel/community-section-sm.jpg 1280w, img/hero/reel/community-section.jpg 2026w" sizes="100vw" alt="Black and white section through a two-storey house with a staircase, silhouetted figures and grey trees either side" width="2026" height="1247" data-p="community" data-t="Community Living Space" data-k="Studio 1.2 · BA1" data-cap="Community Living Space, Studio 1.2. A section through the family home." style="object-position:center 30%" decoding="async"><img class="rs fit" data-src="img/hero/reel/tech2-axon.jpg" data-srcset="img/hero/reel/tech2-axon-sm.jpg 1280w, img/hero/reel/tech2-axon.jpg 2400w" sizes="100vw" alt="Cut-away 3D axonometric of a timber-framed wall and roof build-up on a concrete slab" width="2400" height="1600" data-p="tech2" data-t="Technologies 2" data-k="Construction · BA2" data-cap="Technologies 2. A 3D construction axonometric, from the foundations to the roof." style="--bg:#fff" decoding="async"><img class="rs" data-src="img/hero/reel/tech1-modroc.jpg" data-srcset="img/hero/reel/tech1-modroc-sm.jpg 1280w, img/hero/reel/tech1-modroc.jpg 2400w" sizes="100vw" alt="Close-up of a model with a grey wave-shaped roof resting on a timber block" width="2400" height="1140" data-p="tech1" data-t="Technologies 1" data-k="Materials · BA1" data-cap="Technologies 1. A study model of Bosjes Chapel’s sweeping roof (group work)." decoding="async"><img class="rs fit" data-src="img/hero/reel/pavilion-model.jpg" data-srcset="img/hero/reel/pavilion-model-sm.jpg 1280w, img/hero/reel/pavilion-model.jpg 2171w" sizes="100vw" alt="MDF scale model of an angular pavilion with finger joints and timber slats across the top" width="2171" height="1259" data-p="pavilion" data-t="Pavilion Library" data-k="Technologies 1 · BA1" data-cap="Pavilion Library. A glue-free 1:20 MDF model, slotted together by hand (group project)." style="--bg:#fff" decoding="async"><img class="rs" data-src="img/hero/reel/tracing-collage.jpg" data-srcset="img/hero/reel/tracing-collage-sm.jpg 1280w, img/hero/reel/tracing-collage.jpg 2400w" sizes="100vw" alt="Collage of a green park and canal running beneath a long structure, with trees, lawns and a narrowboat" width="2400" height="1600" data-p="tracing" data-t="Tracing the City" data-k="Humanities 2 · BA2" data-cap="Tracing the City. A collage of Castlefield, with nature growing between the infrastructure." decoding="async"><img class="rs fit" data-src="img/hero/reel/drawing-porticos.jpg" data-srcset="img/hero/reel/drawing-porticos-sm.jpg 1280w, img/hero/reel/drawing-porticos.jpg 1799w" sizes="100vw" alt="Pencil sketches of three classical doorways and porticos in Manchester" width="1799" height="778" data-p="drawing" data-t="Thinking Through Drawing" data-k="Humanities 1 · BA1" data-cap="Thinking Through Drawing. Pencil studies of three Manchester doorways." style="--bg:#fff" decoding="async"><img class="rs fit" data-src="img/hero/reel/folly-collage.jpg" data-srcset="img/hero/reel/folly-collage-sm.jpg 1280w, img/hero/reel/folly-collage.jpg 1747w" sizes="100vw" alt="Collage of a timber folly with large windows and a raised deck beside a lake" width="1747" height="996" data-p="folly" data-t="Garden Folly" data-k="Early work · 2024" data-cap="Garden Folly. A collage of the timber shelter beside the lake." style="--bg:#fff" decoding="async"><img class="rs fit" data-src="img/hero/reel/droplets-collage.jpg" data-srcset="img/hero/reel/droplets-collage-sm.jpg 1280w, img/hero/reel/droplets-collage.jpg 1579w" sizes="100vw" alt="Collage of a hanging installation above aircraft, machinery and Manchester buildings in soft blue tones" width="1579" height="748" data-p="droplets" data-t="Droplets: Re-imagined" data-k="MSA Live 24" data-cap="Droplets: Re-imagined, MSA Live 24. A collage for Manchester Airport’s Terminal 2 (group project)." style="--bg:#fff" decoding="async"><img class="rs" data-src="img/hero/reel/college-apartment.jpg" data-srcset="img/hero/reel/college-apartment-sm.jpg 1280w, img/hero/reel/college-apartment.jpg 2400w" sizes="100vw" alt="Tall card model of an apartment block with rows of black windows, balconies and grey cladding" width="2400" height="1600" data-p="apartment" data-t="Apartment Block" data-k="Loreto College · 2023" data-cap="Apartment Block, A-level 3D Design. 216 windows, glued on by hand." style="object-position:center 35%" decoding="async"><img class="rs" data-src="img/hero/reel/college-windows.jpg" data-srcset="img/hero/reel/college-windows-sm.jpg 1280w, img/hero/reel/college-windows.jpg 2400w" sizes="100vw" alt="Laser-cut card window frame with a glazing grid and lattice panels at each end" width="2400" height="1350" data-p="windows" data-t="Window Experiments" data-k="Loreto College · 2022" data-cap="Window Experiments. Glazing grids and lattice screens, laser cut from card." decoding="async"><img class="rs" data-src="img/hero/reel/college-napier.jpg" data-srcset="img/hero/reel/college-napier-sm.jpg 1280w, img/hero/reel/college-napier.jpg 2400w" sizes="100vw" alt="Laser-cut card model of a small brick house with a pitched roof and a tall slot window" width="2400" height="1600" data-p="napier" data-t="Napier Clarke &amp; Louis Kahn" data-k="Loreto College · 2022" data-cap="Napier Clarke and Louis Kahn. My first brickwork drawn in AutoCAD, laser cut in card." style="object-position:center top" decoding="async"><img class="rs" data-src="img/hero/reel/college-kirigami.jpg" data-srcset="img/hero/reel/college-kirigami-sm.jpg 1280w, img/hero/reel/college-kirigami.jpg 2177w" sizes="100vw" alt="Two spiralling kirigami forms cut from white paper, lit from the side" width="2177" height="1451" data-p="intro" data-t="Introduction to 3D Design" data-k="Loreto College · 2021–22" data-cap="Introduction to 3D Design. Kirigami spirals cut from white paper." decoding="async"><noscript><img class="rs on" src="img/hero/cafe-window.jpg" alt="Render looking through trees into the glazed café of Cafe Factory" width="2400" height="1350"></noscript></div><figcaption class="reel-tag swap" id="reel-tag" aria-hidden="true"><span class="rt-k">Studio 2.2 · BA2</span><span class="rt-t">Cafe Factory</span></figcaption></figure>
+  <div class="hero-bar"><p class="hero-cap" id="hero-cap" aria-live="polite">Cafe Factory, Studio 2.2. Rendered in Lumion.</p><div class="reel-nav" id="reel-nav" role="group" aria-label="Featured work"><button type="button" class="rn-btn" id="rn-prev" aria-label="Previous image"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5"/></svg></button><span class="rn-count"><b id="rn-i">01</b> / 21</span><span class="rn-track" aria-hidden="true"><i id="rn-fill"></i></span><button type="button" class="rn-btn" id="rn-next" aria-label="Next image"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3 5 5-5 5"/></svg></button></div></div>
+  <script>(()=>{const r=document.getElementById('reel'),s=[...r.querySelectorAll('.rs')],n=s.length,sw=(a,b)=>{const t=s[a];s[a]=s[b];s[b]=t};
+for(let k=n-1;k>0;k--)sw(k,Math.random()*(k+1)|0);
+let last=null;try{last=localStorage.getItem('reel-first')}catch(e){}
+if(n>1&&s[0].dataset.src===last)sw(0,1+(Math.random()*(n-1)|0));
+for(let k=1;k<n;k++)if(s[k].dataset.p===s[k-1].dataset.p)for(let j=k+1;j<n;j++)if(s[j].dataset.p!==s[k-1].dataset.p&&(j+1>=n||s[k].dataset.p!==s[j+1].dataset.p)&&s[k].dataset.p!==s[j-1].dataset.p){sw(k,j);break}
+try{localStorage.setItem('reel-first',s[0].dataset.src)}catch(e){}
+s.forEach(x=>r.appendChild(x));const f=s[0];f.fetchPriority='high';f.srcset=f.dataset.srcset;f.src=f.dataset.src;delete f.dataset.src;delete f.dataset.srcset;f.classList.add('on');
+const g=document.getElementById('reel-tag');g.children[0].textContent=f.dataset.k;g.children[1].textContent=f.dataset.t;document.getElementById('hero-cap').textContent=f.dataset.cap})()</script>
 </section>
 
 <div id="studio">
@@ -798,40 +812,57 @@ if ('IntersectionObserver' in window) {
 }
 
 
-/* Hero reel: the best renders cross-fade with a slow drift; gold bars show progress and jump to a render */
+/* Hero reel: one image from every project, shuffled on each visit. A new one every 4 s, each arriving with a slow 2 s cross-fade
+   and a small title saying where it came from. Runs on its own; pauses only when the hero is off screen or the tab is hidden */
 (() => {
   const reel = document.getElementById('reel'); if (!reel) return;
-  const slides = [...reel.querySelectorAll('.rs')], nav = document.getElementById('reel-nav'), bars = [...nav.querySelectorAll('button')];
-  const cap = document.getElementById('hero-cap'), num = document.getElementById('rn-i'), D = 6500;
-  let i = 0, timer = 0, visible = true, hover = false, started = false;
+  const slides = [...reel.querySelectorAll('.rs')], n = slides.length;
+  const nav = document.getElementById('reel-nav'), fill = document.getElementById('rn-fill'), num = document.getElementById('rn-i');
+  const cap = document.getElementById('hero-cap'), tag = document.getElementById('reel-tag'), tk = tag.children[0], tt = tag.children[1];
+  const D = 4000, FADE = 2000;
+  let i = Math.max(0, slides.findIndex(s => s.classList.contains('on'))), timer = 0, visible = true, started = false, busy = false;
+  if (!slides[i].classList.contains('on')) slides[i].classList.add('on');
   nav.style.setProperty('--rd', D + 'ms');
   const load = s => { if (s && s.dataset.src) { s.srcset = s.dataset.srcset; s.src = s.dataset.src; delete s.dataset.src; delete s.dataset.srcset; } };
-  const running = () => visible && !hover && !document.hidden;
-  const schedule = () => {
+  const warm = s => { load(s); if (s.decode) s.decode().catch(() => {}); };
+  const preload = k => { warm(slides[(k + 1) % n]); load(slides[(k + 2) % n]); };
+  const running = () => visible && !document.hidden;
+  const restartFill = () => { fill.style.animation = 'none'; void fill.offsetWidth; fill.style.animation = ''; };
+  const schedule = (fresh) => {
     clearTimeout(timer); nav.classList.toggle('paused', !running());
-    const b = bars[i].querySelector('i'); b.style.animation = 'none'; void b.offsetWidth; b.style.animation = '';
-    if (running()) timer = setTimeout(() => show((i + 1) % slides.length), D);
+    if (fresh) restartFill();
+    if (running()) timer = setTimeout(() => show((i + 1) % n), D);
   };
-  const show = n => {
-    if (n === i) return;
-    const a = slides[i], b = slides[n]; load(b);
+  const label = s => {
+    tag.classList.add('swap'); cap.classList.add('swap');
+    setTimeout(() => { tk.textContent = s.dataset.k; tt.textContent = s.dataset.t; cap.textContent = s.dataset.cap; tag.classList.remove('swap'); cap.classList.remove('swap'); }, 700);
+  };
+  const show = k => {
+    if (k === i || busy) return;
+    const a = slides[i], b = slides[k]; load(b); busy = true;
     const go = () => {
-      a.classList.remove('on'); a.classList.add('out'); setTimeout(() => a.classList.remove('out'), 1600);
+      slides.forEach(s => { if (s !== a && s !== b) s.classList.remove('out'); });
+      a.classList.remove('on'); a.classList.add('out');
       b.classList.remove('out'); void b.offsetWidth; b.classList.add('on');
-      bars.forEach((x, k) => { x.classList.toggle('on', k === n); x.classList.toggle('done', k < n); k === n ? x.setAttribute('aria-current', 'true') : x.removeAttribute('aria-current'); });
-      i = n; num.textContent = String(n + 1).padStart(2, '0');
-      cap.classList.add('swap'); setTimeout(() => { cap.textContent = b.dataset.cap; cap.classList.remove('swap'); }, 320);
-      load(slides[(n + 1) % slides.length]); schedule();
+      setTimeout(() => { a.classList.remove('out'); busy = false; }, FADE + 150);
+      i = k; num.textContent = String(k + 1).padStart(2, '0'); label(b);
+      preload(k); schedule(true);
     };
-    if (b.complete && b.naturalWidth) go(); else { b.addEventListener('load', go, {once: true}); b.addEventListener('error', go, {once: true}); }
+    let done = false; const once = () => { if (!done) { done = true; go(); } };
+    if (b.decode) b.decode().then(once, once);
+    else if (b.complete && b.naturalWidth) once();
+    else { b.addEventListener('load', once, {once: true}); b.addEventListener('error', once, {once: true}); }
+    setTimeout(() => { if (!done) busy = false; }, 8000);
   };
-  bars.forEach((x, k) => x.addEventListener('click', () => { started = true; show(k); }));
-  reel.parentElement.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') { hover = true; schedule(); } });
-  reel.parentElement.addEventListener('pointerleave', () => { if (hover) { hover = false; schedule(); } });
-  document.addEventListener('visibilitychange', schedule);
-  if ('IntersectionObserver' in window) new IntersectionObserver(es => { visible = es[0].isIntersecting; if (started) schedule(); }, {threshold: 0.15}).observe(reel.parentElement);
-  addEventListener('load', () => { load(slides[1]); setTimeout(() => { started = true; schedule(); }, 700); }, {once: true});
-  if (document.readyState === 'complete') { load(slides[1]); started = true; schedule(); }
+  const step = d => { started = true; busy = false; show((i + d + n) % n); };
+  document.getElementById('rn-prev').addEventListener('click', () => step(-1));
+  document.getElementById('rn-next').addEventListener('click', () => step(1));
+  document.addEventListener('visibilitychange', () => started && schedule(true));
+  if ('IntersectionObserver' in window) new IntersectionObserver(es => { const v = es[0].isIntersecting; if (v === visible) return; visible = v; if (started) schedule(true); }, {threshold: 0.15}).observe(reel.parentElement);
+  const begin = () => { if (started) return; started = true; preload(i); tag.classList.remove('swap'); schedule(true); };
+  if (document.readyState === 'complete') setTimeout(begin, 300);
+  else addEventListener('load', () => setTimeout(begin, 900), {once: true});
+  setTimeout(begin, 4500);
 })();
 
 /* Marquee answers the scroll: speeds up with it and runs backwards when you scroll up (after React Bits' ScrollVelocity) */
