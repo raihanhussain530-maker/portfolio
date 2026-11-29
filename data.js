@@ -240,11 +240,31 @@ window.PROJECTS = [
   files: [['Thinking Through Drawing (PDF, 3 MB)', '1JGNdeppec4HEXaROv6PluTn_tYEv89T_', 'pdf/thinking-through-drawing.pdf']]
 },
 {
-  id: 'droplets', group: 'early',
+  id: 'hulme-blueprint', group: 'live',
+  title: 'The Hulme Blueprint',
+  unit: 'MSA Live 25 (group)', year: 'BA1 · 2025', place: 'Hulme Park, Manchester', type: 'Live project, visualisation',
+  short: 'Visualising a new sports zone and community hub for Hulme Park, with Friends of Hulme Park.',
+  tagline: 'How can simple, community-led ideas make Hulme Park more inclusive, active and connected?',
+  hero: 'hero/hulme-court', pos: 'center 58%', alt: 'Render of a red basketball court ringed by tiered seating in Hulme Park, with families, players and Manchester towers in the mist behind',
+  text: [
+    "MSA Live 25 put me in a team of sixteen: six Masters students who developed the brief and led the project, and first and second-year students like me. Our partner was Friends of Hulme Park, a community group whose Easter, Halloween and Christmas events bring in over 400 people a year. They wanted to see what the park could become, so our job was to visualise their ideas in a way that could help with future funding and planning.",
+    "The team split into Enscape, Lumion and V-Ray groups, each led by Masters students. I joined the Lumion group and learnt SketchUp and Lumion from scratch: materials, assets, lighting and camera angles, then post-production in Photoshop. My renders cover the sports zone: a sunken amphitheatre wrapped around the basketball court, an expanded calisthenics area, and fire-pit seating beside the new toilets by the community hub.",
+    "It was my first time working with students from every year group, and I picked up new rendering skills straight from the Masters students running the project."
+  ],
+  points: [
+    "Two Action Weeks learning SketchUp and Lumion, with Photoshop post-production",
+    "Renders of the amphitheatre and basketball courts, the calisthenics area and the fire-pit seating",
+    "A site visit to Hulme Park and feedback from Friends of Hulme Park on our renders"
+  ],
+  pages: ['hulme-render-01', 'hulme-render-02', 'hulme-render-03', 'hulme-render-04', 'hulme-render-05', 'hulme-render-06', 'hulme-render-07', 'hulme-render-08', 'hulme-render-09', 'hulme-render-10', 'hulme-blueprint-01', 'hulme-blueprint-03', 'hulme-blueprint-04', 'hulme-blueprint-05'],
+  files: [['MSA Live 25 publication (PDF, 2 MB)', '', 'pdf/msa-live-25-hulme-blueprint.pdf'], ['Group 26 on the MSA Live website', '', 'https://live.msa.ac.uk/2025/group/26/']]
+},
+{
+  id: 'droplets', group: 'live',
   title: 'Droplets: Re-imagined',
   unit: 'MSA Live 24 (group)', year: '2024', place: 'Manchester Airport, Terminal 2', type: 'Live project',
   short: 'Re-imagining Manchester Airport’s 1962 glass chandeliers for Terminal 2.',
-  hero: 'thumb/client-presentation-01', pos: 'center 42%', alt: 'Yellow MSA Live 24 poster for Droplets: Re-imagined with a runway and figures forming the word chandelier',
+  hero: 'hero/reel/droplets-collage', pos: 'center', alt: 'Collage of a hanging glass installation above aircraft, machinery and Manchester buildings in soft blue tones',
   text: [
     "MSA Live 24 was a live project with a team of fifteen, working with Manchester Airport and Lazerian Studio. The airport’s original glass chandeliers were designed by Stefan Buzas and hand-blown at the Venini factory in Murano. They were unveiled in 1962 and taken down in 2003, and our brief was to reimagine them for Terminal 2.",
     "As a team we developed three proposals: a vertical timeline of the airport’s history, a branching design linking the chandelier to the identity of the north, and ‘Heritage Reformed’, which reshapes the droplets into prisms inside hexagonal frames. My own sheets develop a brass honeycomb fixture with LEDs around the existing droplets, a nod to the Manchester bee."
