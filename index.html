@@ -9,7 +9,7 @@
 <meta name="robots" content="index, follow">
 <meta name="author" content="Raihan Hussain">
 <meta name="google-site-verification" content="p7PVhE-yFj1CjamCHlsXUHoi5R6-MydEh7-UF-oe5C8" />
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfilePage","name":"Raihan Hussain Architecture Portfolio","image":"https://raihanhussain530-maker.github.io/portfolio/icon-512.png","url":"https://raihanhussain530-maker.github.io/portfolio/","mainEntity":{"@type":"Person","name":"Raihan Hussain","alternateName":"Ray Hussain","jobTitle":"Architecture student","affiliation":{"@type":"CollegeOrUniversity","name":"Manchester School of Architecture"},"alumniOf":{"@type":"EducationalOrganization","name":"Loreto College, Manchester"},"knowsAbout":["Architecture","Architectural design","3D design","Revit","AutoCAD"],"url":"https://raihanhussain530-maker.github.io/portfolio/","sameAs":["https://www.linkedin.com/in/raihan-hussain-841736226/","https://www.instagram.com/rxh_an1/"]}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfilePage","name":"Raihan Hussain Architecture Portfolio","image":"https://raihanhussain530-maker.github.io/portfolio/icon-512.png","url":"https://raihanhussain530-maker.github.io/portfolio/","mainEntity":{"@type":"Person","name":"Raihan Hussain","alternateName":"Ray Hussain","jobTitle":"Architecture student","affiliation":{"@type":"CollegeOrUniversity","name":"Manchester School of Architecture"},"alumniOf":{"@type":"EducationalOrganization","name":"Loreto College, Manchester"},"knowsAbout":["Architecture","Architectural design","3D design","Revit","AutoCAD"],"url":"https://raihanhussain530-maker.github.io/portfolio/","sameAs":["https://www.linkedin.com/in/raihan-hussain-841736226/"]}}</script>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Raihan Hussain">
 <meta property="og:title" content="Raihan Hussain | Architecture Portfolio">
@@ -268,7 +268,7 @@ html:not(.js) .journey li::before,html.js .journey li.in::before{transform:scale
 .st-card p.st-end{display:flex;align-items:center;gap:14px;margin:2em 0 0;color:var(--gold-l);font-size:20px}
 .st-card p.st-end::before{content:"";width:56px;height:1px;background:var(--goldgrad)}
 @media(max-width:860px){.st-wrap{grid-template-columns:minmax(0,1fr)}.st-aside{position:static}.st-prog{display:none}}
-/* Connect: LinkedIn and Instagram in the site palette (jade-to-blue badge, gold mark) */
+/* Connect: LinkedIn in the site palette (jade-to-blue badge, gold mark) */
 .connect{max-width:1240px;margin:0 auto;padding:clamp(48px,7vw,88px) max(16px,4vw) clamp(40px,5vw,64px);border-top:1px solid var(--line)}
 .cn-in{position:relative;overflow:hidden;border-radius:28px;border:1px solid rgba(226,182,91,.30);padding:clamp(32px,5vw,64px);background:radial-gradient(55% 70% at 100% 0%,rgba(226,182,91,.14),transparent 70%),radial-gradient(60% 70% at 0% 100%,rgba(13,184,211,.14),transparent 70%),linear-gradient(150deg,rgba(26,81,64,.66),rgba(6,91,152,.42) 60%,rgba(25,53,70,.62));display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:20px 40px}
 .cn-in::after{content:"";position:absolute;inset:0;pointer-events:none;background:var(--grain);opacity:.5;border-radius:inherit}
@@ -418,6 +418,22 @@ html.js .rv.in,html.js .tile h2.rv.in,html.js .head .rv.in,html.js .quote blockq
 @media(max-width:833px){.cols,.about .in{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:734px){.duo{grid-template-columns:minmax(0,1fr);padding:12px;gap:12px}.duo .tile{border-radius:22px}.shot .frame{border-radius:16px}.sheet{padding:0}.panel{border-radius:0;min-height:100%;border:0}.gn .brand{font-size:14px;gap:7px}.gn .brand .mark{width:24px;height:24px}.gn .in{gap:8px;height:48px;padding:0 6px 0 8px}.gn nav{gap:0}.gn nav a{padding:7px 10px;font-size:14px}.gn .share-btn{height:34px;padding:0 13px;font-size:14px}.ghost{top:68%}.hero-media{height:min(48svh,440px)}}
 @media(prefers-reduced-motion:reduce){html.js .rv{translate:0 16px}}
+/* Scroll mask reveal (large titles + feature images). Each word sits behind its own mask line and the letters rise
+   up into view; the feature image then opens upwards like a blind while the photo settles from a slight zoom.
+   The smaller side-by-side tiles keep the original letter animation. */
+.sp.mk .wd{clip-path:inset(-.14em -.4em -.26em -.4em)}
+.sp.mk .ch{transform-origin:50% 100%;transition:transform 1.15s cubic-bezier(.16,1,.3,1) calc(var(--i,0) * 20ms)}
+html.js .sp.mk:not(.in) .ch{opacity:1;transform:translate3d(0,135%,0);transition-duration:.4s;transition-delay:0s}
+html.js .sp.mk[data-dir=up]:not(.in) .ch{transform:translate3d(0,-150%,0)}
+.sp.gt.mk::before{transition:opacity .9s ease .55s}
+.sp.gt.mk:not(.in)::before{transition:opacity .2s ease}
+.shot.mki .frame{clip-path:inset(-80px -110px -160px -110px round 24px);transition:clip-path 1.45s cubic-bezier(.72,0,.18,1) var(--d,0ms)}
+html.js .shot.mki:not(.in) .frame{clip-path:inset(100% 0 0 0 round 24px);transition-duration:.35s;transition-delay:0s}
+html.js .shot.mki[data-dir=up]:not(.in) .frame{clip-path:inset(0 0 100% 0 round 24px)}
+.shot.mki .frame img{transition:transform .9s var(--ease-out),scale 1.9s cubic-bezier(.16,1,.3,1) var(--d,0ms)}
+html.js .shot.mki:not(.in) .frame img{scale:1.22;transition-duration:.9s,.35s;transition-delay:0s}
+@media(max-width:734px){.shot.mki .frame{clip-path:inset(-60px -40px -120px -40px round 16px)}html.js .shot.mki:not(.in) .frame{clip-path:inset(100% 0 0 0 round 16px)}html.js .shot.mki[data-dir=up]:not(.in) .frame{clip-path:inset(0 0 100% 0 round 16px)}}
+
 
 /* Opening sequence: every project spins past on a 3D carousel, then one image flies into the hero box */
 #intro{display:none}
@@ -730,7 +746,6 @@ window.RingKit = (() => {
     <h2 id="cn-title" class="sp gt">Let’s <em>connect.</em></h2>
     <div class="social rv sr" style="--d:100ms">
       <a class="so" href="https://www.linkedin.com/in/raihan-hussain-841736226/" target="_blank" rel="noopener me"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true" class="gl"><path fill="currentColor" d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45z"/></svg></span><span class="tx"><small>LinkedIn</small><b>Raihan Hussain</b></span><svg class="go" viewBox="0 0 12 12" aria-hidden="true"><path d="M3.5 8.5l5-5M4.5 3.5h4v4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-      <a class="so" href="https://www.instagram.com/rxh_an1/" target="_blank" rel="noopener me"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true" class="gl"><rect x="3.2" y="3.2" width="17.6" height="17.6" rx="5.2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.1" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.3" cy="6.7" r="1.25" fill="currentColor"/></svg></span><span class="tx"><small>Instagram</small><b>@rxh_an1</b></span><svg class="go" viewBox="0 0 12 12" aria-hidden="true"><path d="M3.5 8.5l5-5M4.5 3.5h4v4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
     </div>
   </div>
 </section>
@@ -859,11 +874,11 @@ const tileHTML = (p, cls, ghost) => `
     <div class="copy" data-py="${ghost ? '-0.08' : '-0.04'}">
       ${p.status ? `<p class="badge rv fade">${esc(p.status)}</p>` : ''}
       <p class="meta rv fade" style="--d:40ms">${esc(metaLine(p))}</p>
-      <h2 id="t-${p.id}" class="sp">${esc(p.title)}</h2>
+      <h2 id="t-${p.id}" class="sp${cls.includes('feat') ? ' mk' : ''}">${esc(p.title)}</h2>
       <p class="sub rv" style="--d:210ms">${esc(p.short)}</p>
       <div class="links rv" style="--d:300ms"><a class="btn" href="#${p.id}">Learn more<svg class="ar" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="btn line" href="${fileUrl(p.files[0])}" target="_blank" rel="noopener">View portfolio<svg class="ar ext" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
     </div>
-    <figure class="shot"><div class="frame" data-zoom><img src="img/${p.hero}.jpg" alt="${esc(p.alt)}" loading="lazy" decoding="async" style="object-position:${p.pos || 'center'}"></div></figure>
+    <figure class="shot${cls.includes('feat') ? ' mki' : ''}" style="--d:120ms"><div class="frame" data-zoom><img src="img/${p.hero}.jpg" alt="${esc(p.alt)}" loading="lazy" decoding="async" style="object-position:${p.pos || 'center'}"></div></figure>
   </section>`;
 
 const cardHTML = (p, i) => `
@@ -927,6 +942,7 @@ const splitText = el => {
   const v = document.createElement('span'); v.className = 'vh'; v.textContent = label; el.appendChild(v);
   el.dataset.text = label;
 };
+document.querySelectorAll('.head h2 > .sp, .about h2.sp, .cn-in h2.sp').forEach(el => el.classList.add('mk'));
 document.querySelectorAll('.sp').forEach(splitText);
 /* gradient lettering: each letter shows its slice of one shared white-to-gold gradient */
 const gradFit = () => { for (const el of document.querySelectorAll('.sp.gt')) { el.style.setProperty('--bw', el.clientWidth + 'px'); for (const c of el.querySelectorAll('.ch')) c.style.setProperty('--bx', (-c.offsetLeft) + 'px'); } };
@@ -941,7 +957,7 @@ document.querySelectorAll('.head.scene').forEach(hd => { const sec = hd.parentEl
 /* Reveal on scroll */
 /* Plays every time: in when it arrives, out again once it has fully left (from either direction),
    so scrolling back up replays the motion. Items only scrolled sideways out of a rail stay put. */
-const rvEls = document.querySelectorAll('.rv, .sp');
+const rvEls = document.querySelectorAll('.rv, .sp, .mki');
 if (!('IntersectionObserver' in window)) { rvEls.forEach(el => el.classList.add('in')); }
 else {
   const io = new IntersectionObserver(es => {
