@@ -356,18 +356,20 @@ window.PROJECTS = [
   unit: 'A-level 3D Design, exam final piece', year: 'Year 2 · 2023', place: 'Loreto College, Manchester', type: 'Laser-cut card model',
   short: 'My final exam piece: a symmetrical 1920s mansion, laser cut and built by hand.',
   tagline: 'Four Art Deco references, a bit of The Great Gatsby and a lot of laser-cut card.',
-  hero: 'college/full/p08-06', pos: 'center 45%', alt: 'Laser-cut card model of a symmetrical Art Deco mansion with dark pillars, a triangular pediment and arched windows',
+  hero: 'college/full/n7556', pos: 'center 55%', alt: 'Laser-cut card model of a symmetrical Art Deco mansion with dark pillars, a triangular pediment and arched windows',
   text: [
     "This was my final exam piece for A-level 3D Design. I chose a 1920s Art Deco mansion because the style has such clear rules: symmetrical proportions, tall windows and grand pillars at the front that become the focal point of the whole building.",
     "I also borrowed ideas from The Great Gatsby, which is set in the 1920s and full of Art Deco mansions. I picked four reference buildings and combined their strongest features into one design, testing the layout, colours and textures before drawing everything up in AutoCAD for the laser cutter.",
-    "The finished model brings those references together: a row of dark pillars under a triangular centrepiece, large arched windows on both wings and balustrades along the front to give it a grander presence."
+    "The finished model brings those references together: a row of dark pillars under a triangular centrepiece, large arched windows on both wings and balustrades along the front to give it a grander presence.",
+    "I later photographed it in the dark with a light inside, so the arched windows glow and reflect across the floor, the way a mansion would look at night."
   ],
   points: [
     "Drawn in AutoCAD, laser cut from card and assembled by hand",
     "The pillars and triangular centrepiece act as the focal point",
-    "Arched windows and front balustrades repeated symmetrically on both wings"
+    "Arched windows and front balustrades repeated symmetrically on both wings",
+    "Lit from inside for a set of night photos"
   ],
-  pages: ['college/p08-06', 'college/p08-07', 'college/p08-05', 'college/p08-08', 'college/p08-03', 'college/ss1', 'college/ss2', 'college/ss3', 'college/ss4', 'college/ss5'],
+  pages: ['college/n9220', 'college/n9219', 'college/n7556', 'college/n7555', 'college/n7554', 'college/n7557', 'college/n7558', 'college/n7559', 'college/n7547', 'college/n7548', 'college/n7550', 'college/n9218', 'college/p08-03', 'college/ss1', 'college/ss2'],
   files: [['Final piece (PDF, 6 MB)', '1PZy4FmwxeeKcl2KuQf-pAstMErEJBkKJ', 'pdf/college-final-piece.pdf']]
 },
 {
@@ -376,7 +378,8 @@ window.PROJECTS = [
   unit: 'A-level 3D Design, final outcome', year: 'Year 2 · 2023', place: 'Loreto College, Manchester', type: 'Laser-cut card model',
   short: 'Where my window experiments ended up: 216 windows, glued on by hand.',
   tagline: 'The final outcome of my personal investigation into windows.',
-  hero: 'college/full/rt7151', pos: 'center 40%', alt: 'Tall card model of an apartment block with rows of black windows, grey cladding at the top and laser-cut balconies',
+  hero: 'college/full/n7662', pos: 'center 34%', alt: 'Tall card model of an apartment block with rows of black windows, grey cladding at the top, laser-cut balconies, a lattice screen and a rooftop logo box',
+  video: {src: 'img/college/apartment-loop.mp4', poster: 'img/college/apartment-loop.jpg', label: 'Short looping video panning along the apartment block model'},
   text: [
     "This was the final outcome of my personal investigation. After months of experimenting with window designs, I wanted to bring them together in one building that could read as either an apartment block or a hotel.",
     "I started by drawing the façade in AutoCAD, with black windows and dark cladding near the top to give the building more depth. Once everything was laser cut, I glued all 216 windows on by hand, then added grey cladding, balconies and a brick-pattern layer to fill in the blank spaces.",
@@ -387,7 +390,7 @@ window.PROJECTS = [
     "Grey cladding, balconies and a brick-pattern layer for depth",
     "A roof garden and autumn-toned landscaping"
   ],
-  pages: ['college/rt7151', 'college/rt7152', 'college/rt6929', 'college/sp6833', 'college/sp6814', 'college/sp6836', 'college/p05-00', 'college/rt7394'],
+  pages: ['college/n7662', 'college/n7663', 'college/n7671', 'college/n7608', 'college/n7622', 'college/n7658', 'college/n7659', 'college/n7661', 'college/n7664', 'college/n7665', 'college/n7669', 'college/n7670', 'college/rt7151', 'college/rt7152', 'college/rt6929', 'college/n6878', 'college/n6899', 'college/n6898', 'college/n6900', 'college/n6881', 'college/n6885', 'college/n6813', 'college/n6834', 'college/sp6814', 'college/n6835', 'college/p05-00', 'college/rt7394'],
   files: [['Final outcome (PDF, 6 MB)', '1yQuPUNXeYMGnUvUtPuWqvrC754rLR-mA', 'pdf/college-final-outcome.pdf']]
 },
 {
@@ -400,14 +403,54 @@ window.PROJECTS = [
   text: [
     "This was the first stage of my personal investigation. My first artist was Napier Clarke Architects, a practice in Buckinghamshire. I picked out the parts of their buildings that stood out most and modelled them one section at a time.",
     "My AutoCAD skills were limited at first, but the more I designed and laser cut, the easier it became. For their Samarkand project, which has grey timber cladding, I laser cut thin strips of card and stuck them on by hand to get a realistic wood effect. The brick section of their Pennycroft house was my first go at drawing brickwork in AutoCAD, and my final model for this artist was Pennycroft’s triangular, fully glazed gable, built up in layers. I then mounted all of the models on one board.",
-    "My second artist was Louis Kahn. I admire how he uses simple geometric shapes and natural light to make buildings feel monumental. I made models based on two of his best-known works: the Bangladesh Parliament Building in Dhaka, with its huge circular openings, and the Fisher House in Pennsylvania."
+    "My second artist was Louis Kahn. I admire how he uses simple geometric shapes and natural light to make buildings feel monumental. I made models based on two of his best-known works, the Bangladesh Parliament Building in Dhaka and the Fisher House in Pennsylvania, which have their own pages below."
   ],
   points: [
     "Card strips laid by hand to imitate Samarkand’s grey timber cladding",
     "My first brickwork drawn in AutoCAD, for the Pennycroft house",
-    "Kahn studies of the Bangladesh Parliament Building and the Fisher House"
+    "All of the Napier Clarke models mounted on one presentation board"
   ],
-  pages: ['college/sp5920', 'college/sp5755', 'college/sp5834', 'college/sp5918', 'college/sp6605', 'college/hc3768', 'college/hc4008', 'college/p02-19', 'college/p02-21', 'college/p02-23', 'college/p02-24'],
+  pages: ['college/sp5920', 'college/nboard', 'college/sp5755', 'college/sp5834', 'college/sp5918', 'college/hc3768', 'college/hc4008'],
+  files: [['Artist research (PDF, 10 MB)', '13fcVvaiQgSJArSsLfPXUqk7KwvdYHYrB', 'pdf/college-artist-research.pdf']]
+},
+{
+  id: 'fisher-house', group: 'college-kahn',
+  title: 'Fisher House',
+  unit: 'A-level 3D Design, artist research (Louis Kahn)', year: 'Year 2 · 2022', place: 'Loreto College, Manchester', type: 'Laser-cut card model',
+  short: 'Louis Kahn’s timber house on a stone base, rebuilt in etched card.',
+  tagline: 'A study of how Kahn uses simple geometric volumes and natural light.',
+  hero: 'college/full/n7656', pos: 'center 52%', alt: 'Card model of a timber-clad cube with large frosted windows on a stone-patterned base with two doors, ivy and model trees',
+  text: [
+    "The Fisher House is one of Louis Kahn’s best-known works, completed in 1967 in Hatboro, Pennsylvania, as a home for Dr Norman Fisher and his family. It is made of two timber-clad cubes set at an angle to each other on a stone base, and it shows Kahn’s signature use of simple geometric forms and natural light.",
+    "I drew my model in AutoCAD and laser cut it from card. I etched vertical lines into the walls to read as timber boards, added a stone-pattern base with two doors, and used frosted panels for the large windows so they glow like real glazing. The roof has a recessed panel with a diagonal grid.",
+    "To place it in a setting, I finished it with green ivy climbing the base and two model trees, one in autumn colours, to echo how the real house sits among the trees. What stood out to me was how the light, shadow and landscape all work together to make a small house feel calm and connected to its surroundings."
+  ],
+  points: [
+    "Etched card walls that read as vertical timber boards",
+    "Frosted windows, a stone-pattern base and a diagonal-grid roof panel",
+    "Drawn in AutoCAD and laser cut, with ivy and model trees"
+  ],
+  pages: ['college/n7656', 'college/n7629', 'college/n7626', 'college/n7627', 'college/n7613', 'college/n7611', 'college/n7617', 'college/ss4', 'college/ss5'],
+  files: [['Artist research (PDF, 10 MB)', '13fcVvaiQgSJArSsLfPXUqk7KwvdYHYrB', 'pdf/college-artist-research.pdf']]
+},
+{
+  id: 'bangladesh-parliament', group: 'college-kahn',
+  title: 'Bangladesh Parliament Building',
+  unit: 'A-level 3D Design, artist research (Louis Kahn)', year: 'Year 2 · 2022', place: 'Loreto College, Manchester', type: 'Laser-cut card model',
+  short: 'Kahn’s great geometric openings, cut through layers of card.',
+  tagline: 'How simple shapes can bend and soften natural light.',
+  hero: 'college/full/n7564', pos: 'center 50%', alt: 'Close-up of a layered card façade with a semicircle, a circle and triangular openings revealing window grids behind',
+  text: [
+    "The Bangladesh Parliament Building, the Jatiyo Sangsad Bhaban in Dhaka, was completed in 1982 and is considered one of Louis Kahn’s masterpieces. Its monumental scale comes from interlocking, overlapping geometric forms, and huge openings cut into the walls bring light deep into the building.",
+    "What I like most is how simple the shapes are. They can look plain at first, but they have a purpose: the recessed openings bend and soften the natural light that comes in, so the interior changes throughout the day.",
+    "I drew a section of the façade in AutoCAD and laser cut it from card, building it up in horizontal layers. Semicircles, a full circle and triangles are cut through the front, with window grids set further back so you can see the depth of the wall through each opening."
+  ],
+  points: [
+    "Semicircular, circular and triangular openings cut through layered card",
+    "Window grids set back behind the openings to show the wall’s depth",
+    "Drawn in AutoCAD and laser cut"
+  ],
+  pages: ['college/n7564', 'college/n7566', 'college/n7567', 'college/n7653', 'college/n7655', 'college/ss3'],
   files: [['Artist research (PDF, 10 MB)', '13fcVvaiQgSJArSsLfPXUqk7KwvdYHYrB', 'pdf/college-artist-research.pdf']]
 },
 {
@@ -473,18 +516,18 @@ window.PROJECTS = [
   title: 'Wright, Le Corbusier and Art Deco',
   unit: 'A-level 3D Design, exam research', year: 'Year 2 · 2023', place: 'Loreto College, Manchester', type: 'Models and primary research',
   short: 'The research and models that led to my Art Deco exam piece.',
-  hero: 'college/thumb/p06-04', pos: 'center', alt: 'Card model of a patterned Frank Lloyd Wright-style façade with dark glazing between textured piers',
+  hero: 'college/thumb/n7353', pos: 'center', alt: 'Card model of the Storer House façade by Frank Lloyd Wright, with patterned block piers and dark glazing',
   text: [
-    "Before the exam, I researched two of the most important architects of the 20th century. Frank Lloyd Wright is known for his complex patterns and symmetry, so I made models of his 1920s buildings with clear acrylic at the back to create reflections and add depth. On the Storer House model, I added small details from the real building for extra texture against the glass.",
+    "Before the exam, I researched two of the most important architects of the 20th century. Frank Lloyd Wright is known for his complex patterns and symmetry, so I made models of his 1920s buildings with clear acrylic at the back to create reflections and add depth. On the Storer House model, I added small details from the real building, like its patterned blocks, for extra texture against the glass. I also modelled the front of Jiyu Gakuen, a school he designed in Tokyo, with its tall timber window frames and a green roof edge.",
     "Le Corbusier’s Villa Savoye, completed in 1931, is a key example of the International Style. I modelled its smooth white surfaces, slim columns and horizontal ribbon windows to understand how simple geometry can create a sense of clarity.",
     "I then focused on 1920s Art Deco. For primary research I photographed the Sunlight House in Manchester, and for secondary research I looked at the Marine Air Terminal in New York, the architecture of The Great Gatsby, and Art Deco window and door designs. All of this fed into my final exam piece."
   ],
   points: [
-    "Frank Lloyd Wright models with reflective acrylic backs",
+    "Frank Lloyd Wright models of the Storer House and Jiyu Gakuen, with reflective acrylic backs",
     "A Villa Savoye study in white card",
     "Primary photos of the Sunlight House, Manchester"
   ],
-  pages: ['college/p06-04', 'college/p06-06', 'college/p06-07', 'college/p06-12', 'college/p06-13', 'college/p07-00', 'college/p07-01'],
+  pages: ['college/n7353', 'college/n7316', 'college/n7317', 'college/n7351', 'college/n7352', 'college/n7296', 'college/n7298', 'college/n7299', 'college/n7300', 'college/n7281', 'college/n7282', 'college/n7283', 'college/n7354', 'college/n7355', 'college/n7356', 'college/n7630', 'college/n7631', 'college/n7191', 'college/n7193', 'college/n7194', 'college/n7196', 'college/n7227', 'college/n7237', 'college/n7238', 'college/n7239', 'college/n7642', 'college/n7644', 'college/p07-00', 'college/p07-01'],
   files: [['Artist research, exam (PDF, 3 MB)', '13SnVSvq-xC9Q6GB1sNB9ijobZCpkXvi1', 'pdf/college-exam-artist-research.pdf'], ['Experimentation and development, exam (PDF, 5 MB)', '1xlMM6HjiPG-R0AmT7MUJvm1tyngQmo_V', 'pdf/college-exam-experimentation.pdf']]
 }
 ];
