@@ -720,7 +720,7 @@ const byId = Object.fromEntries(P.map(p => [p.id, p]));
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const drive = id => 'https://drive.google.com/file/d/' + id + '/view';
 const PDF_BASE = /github\.io$/.test(location.hostname) ? '' : 'https://raihanhussain530-maker.github.io/portfolio/';
-if (PDF_BASE) ['brochure-btn', 'brochure-lnk'].forEach(id => { const a = document.getElementById(id); if (a) a.href = PDF_BASE + 'pdf/Raihan-Hussain-Architecture-Portfolio.pdf'; });
+if (PDF_BASE) ['brochure-btn', 'brochure-lnk'].forEach(id => { const a = document.getElementById(id); if (a) { a.href = PDF_BASE + 'pdf/Raihan-Hussain-Architecture-Portfolio.pdf'; a.removeAttribute('download'); } });
 const fileUrl = f => f[2] ? (/^https?:/.test(f[2]) ? f[2] : PDF_BASE + f[2]) : drive(f[1]);
 const collegeCap = n => /^(ss\d|hc3768|hc4008|p08-03)$/.test(n) ? 'AutoCAD drawing' : /^(ph\d|p07-)/.test(n) ? 'Primary research photo' : 'Photo';
 const pg = n => n.startsWith('college/') ? {t:'img/college/thumb/'+n.slice(8)+'.jpg', f:'img/college/full/'+n.slice(8)+'.jpg', c: collegeCap(n.slice(8))} : n.startsWith('hero/') ? {t:'img/'+n+'.jpg', f:'img/'+n+'.jpg', c: n.startsWith('hero/cafe-') ? 'Render' : 'Extract'} : {t:'img/thumb/'+n+'.jpg', f:'img/full/'+n+'.jpg', c:(/-render-\d\d$/.test(n) ? 'Render ' : 'Page ')+parseInt(n.slice(-2),10)};
