@@ -980,8 +980,9 @@ function frame() {
     heroCopy.style.opacity = clamp(1 - h * 1.25, 0, 1).toFixed(3);
     const e = ease(h), wide = vw >= 900 && vw >= vh;
     if (sideDx === null) sideDx = wide ? (heroSide.offsetLeft + heroSide.offsetWidth / 2) - vw / 2 : 0;
-    heroSide.style.transform = `translate3d(${(-e * sideDx * 0.55).toFixed(1)}px,${(h * hero.offsetHeight * 0.34).toFixed(1)}px,0) scale(${(1 + e * (wide ? 0.32 : 0.14)).toFixed(4)})`;
-    heroSide.style.opacity = clamp(1.2 - h * 1.6, 0, 1).toFixed(3);
+    /* stacked (phone) layout: the image only swells a touch and scrolls with the page, so its arrows and carousel button stay reachable */
+    heroSide.style.transform = wide ? `translate3d(${(-e * sideDx * 0.55).toFixed(1)}px,${(h * hero.offsetHeight * 0.34).toFixed(1)}px,0) scale(${(1 + e * 0.32).toFixed(4)})` : `scale(${(1 + e * 0.05).toFixed(4)})`;
+    heroSide.style.opacity = clamp((wide ? 1.2 : 1.5) - h * 1.6, 0, 1).toFixed(3);
   }
   const docH = document.documentElement.scrollHeight - vh;
   const pT = clamp(scrollY / Math.max(1, docH), 0, 1);
@@ -1174,7 +1175,7 @@ if ('IntersectionObserver' in window) {
   const K = window.RingKit, R = window.__reel, gal = document.getElementById('gal');
   if (!K || !R || !gal) return;
   const root = document.documentElement, veil = gal.querySelector('.g-veil'), stg = document.getElementById('g-stage'), ring = document.getElementById('g-ring'), ui = gal.querySelector('.g-ui'), media = document.getElementById('hero-media');
-  let G = null, ang = 0, vel = 0, raf = 0, last = 0, isOpen = false, busy = false, hover = false, drag = null, moved = false;
+  let G = null, ang = 0, vel = 0, raf = 0, last = 0, isOpen = false, busy = false, opening = false, pending = null, hover = false, drag = null, moved = false;
   const IDLE = -6;
   if (matchMedia('(hover: none)').matches) gal.querySelector('.g-hint').textContent = 'Swipe to spin \u00b7 tap an image to show it';
   const put = () => { ring.style.transform = `translateZ(${-G.R}px) rotateY(${ang.toFixed(3)}deg)`; };
@@ -1194,7 +1195,7 @@ if ('IntersectionObserver' in window) {
   });
   async function open() {
     if (isOpen || busy || root.classList.contains('intro-on')) return;
-    busy = true; isOpen = true;
+    busy = true; isOpen = true; opening = true; pending = null;
     R.pause(); R.settle();
     const k = R.index, card = R.cards[k], im = card.querySelector('img');
     gal.classList.add('on'); gal.setAttribute('aria-hidden', 'false'); root.classList.add('gal-on');
@@ -1210,10 +1211,12 @@ if ('IntersectionObserver' in window) {
     G.els[k].style.opacity = 1;
     requestAnimationFrame(() => f.el.remove());
     ui.classList.add('show'); document.getElementById('g-x').focus({preventScroll: true});
-    busy = false; run();
+    busy = false; opening = false; run();
+    if (pending !== null) { const p = pending; pending = null; choose(p); }
   }
   async function choose(k) {
-    if (!isOpen || busy) return;
+    if (!isOpen) return;
+    if (busy) { if (opening) pending = k; return; } /* a click during the opening glide is kept and acted on when it lands */
     busy = true; ui.classList.remove('show');
     await turnTo(angFor(k), 650);
     const card = R.cards[k], im = card.querySelector('img');
@@ -1241,13 +1244,14 @@ if ('IntersectionObserver' in window) {
   document.getElementById('rn-all').addEventListener('click', open);
   /* inside the carousel */
   stg.addEventListener('pointerdown', e => {
-    if (busy) return;
-    const hit = e.target.closest && e.target.closest('.ic'); drag = {x: e.clientX, a: ang, t: performance.now(), lx: e.clientX, card: hit, bg: !hit}; moved = false; stg.classList.add('drag');
+    if (busy && !opening) return;
+    const hit = e.target.closest && e.target.closest('.ic'); drag = {x: e.clientX, a: ang, t: performance.now(), lx: e.clientX, card: hit, bg: !hit, locked: busy}; moved = false; stg.classList.add('drag');
     try { stg.setPointerCapture(e.pointerId); } catch (_) {}
   });
   stg.addEventListener('pointermove', e => {
     if (!drag) { hover = !!e.target.closest('.ic'); return; }
     const dx = e.clientX - drag.x; if (Math.abs(dx) > 6) moved = true;
+    if (drag.locked) return;
     const now = performance.now(), d = (e.clientX - drag.lx) * 0.06;
     vel = d / Math.max(0.008, (now - drag.t) / 1000); drag.t = now; drag.lx = e.clientX;
     ang = drag.a + dx * 0.06; put();
