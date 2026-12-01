@@ -439,7 +439,7 @@ window.PROJECTS = [
   unit: 'A-level 3D Design, artist research (Louis Kahn)', year: 'Year 2 · 2022', place: 'Loreto College, Manchester', type: 'Laser-cut card model',
   short: 'Kahn’s great geometric openings, cut through layers of card.',
   tagline: 'How simple shapes can bend and soften natural light.',
-  hero: 'college/full/n7564', pos: 'center 50%', alt: 'Close-up of a layered card façade with a semicircle, a circle and triangular openings revealing window grids behind',
+  hero: 'college/full/n7564u', pos: 'center 50%', alt: 'Close-up of a layered card façade with a semicircle, a circle and triangular openings revealing window grids behind',
   text: [
     "The Bangladesh Parliament Building, the Jatiyo Sangsad Bhaban in Dhaka, was completed in 1982 and is considered one of Louis Kahn’s masterpieces. Its monumental scale comes from interlocking, overlapping geometric forms, and huge openings cut into the walls bring light deep into the building.",
     "What I like most is how simple the shapes are. They can look plain at first, but they have a purpose: the recessed openings bend and soften the natural light that comes in, so the interior changes throughout the day.",
@@ -450,7 +450,7 @@ window.PROJECTS = [
     "Window grids set back behind the openings to show the wall’s depth",
     "Drawn in AutoCAD and laser cut"
   ],
-  pages: ['college/n7564', 'college/n7566', 'college/n7567', 'college/n7653', 'college/n7655', 'college/ss3'],
+  pages: ['college/n7564u', 'college/n7566u', 'college/n7567', 'college/n7653', 'college/n7655', 'college/ss3'],
   files: [['Artist research (PDF, 10 MB)', '13fcVvaiQgSJArSsLfPXUqk7KwvdYHYrB', 'pdf/college-artist-research.pdf']]
 },
 {
