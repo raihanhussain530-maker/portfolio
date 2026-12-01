@@ -418,6 +418,18 @@ html.js .rv.in,html.js .tile h2.rv.in,html.js .head .rv.in,html.js .quote blockq
 @media(max-width:833px){.cols,.about .in{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:734px){.duo{grid-template-columns:minmax(0,1fr);padding:12px;gap:12px}.duo .tile{border-radius:22px}.shot .frame{border-radius:16px}.sheet{padding:0}.panel{border-radius:0;min-height:100%;border:0}.gn .brand{font-size:14px;gap:7px}.gn .brand .mark{width:24px;height:24px}.gn .in{gap:8px;height:48px;padding:0 6px 0 8px}.gn nav{gap:0}.gn nav a{padding:7px 10px;font-size:14px}.gn .share-btn{height:34px;padding:0 13px;font-size:14px}.ghost{top:68%}.hero-media{height:min(48svh,440px)}}
 @media(prefers-reduced-motion:reduce){html.js .rv{translate:0 16px}}
+/* Text-masked scroll openers (big portfolios) */
+.mz{position:relative;height:220vh;height:220svh;pointer-events:none}
+.mz-pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.mz-svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.mz-kick,.mz-hint{position:absolute;margin:0;white-space:nowrap;will-change:opacity}
+.mz-kick{transform:translateY(-100%);font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-l);display:flex;gap:12px}
+.mz-kick span{color:rgba(255,255,255,.62)}
+.mz-hint{font-style:italic;font-size:clamp(16px,1.5vw,20px);color:rgba(255,255,255,.78);display:flex;align-items:center;gap:8px}
+.mz-hint svg{width:13px;height:13px;fill:none;stroke:var(--gold-l);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;animation:mzNudge 1.8s ease-in-out infinite}
+@keyframes mzNudge{0%,100%{transform:translateY(-2px)}50%{transform:translateY(3px)}}
+@media(max-width:734px){.mz{height:195vh;height:195svh}.mz-kick{font-size:11.5px;gap:8px}}
+
 /* Scroll mask reveal (large titles + feature images). Each word sits behind its own mask line and the letters rise
    up into view; the feature image then opens upwards like a blind while the photo settles from a slight zoom.
    The smaller side-by-side tiles keep the original letter animation. */
@@ -896,6 +908,103 @@ document.getElementById('live-duo').innerHTML = P.filter(p => p.group === 'live'
 document.getElementById('rail-early').innerHTML = P.filter(p => p.group === 'early').map(cardHTML).join('');
 document.getElementById('college-feature').innerHTML = P.filter(p => p.group === 'college-feature').map(p => tileHTML(p, 'feat tc', true)).join('');
 document.getElementById('college-duo').innerHTML = P.filter(p => p.group === 'college-duo').map(p => tileHTML(p, 'glassy', false)).join('');
+/* Text-masked scroll openers for the big portfolios: the project's name, huge, with one of its renders showing
+   through the letters. The opener pins while you scroll, the camera dives into the thickest stroke of a letter
+   until the render fills the screen, then the page carries on into the portfolio tile. */
+(() => {
+  const SCENES = {
+    'hull': {img: 'hero/infra-b'},
+    'cafe-factory': {img: 'hero/reel/cafe-roofline', sm: true},
+    'castlefield': {img: 'hero/reel/castlefield-water', sm: true},
+    'art-deco-mansion': {img: 'college/full/p08-07'}
+  };
+  const NS = 'http://www.w3.org/2000/svg', FONT = '"Newsreader", Georgia, serif', WT = 760;
+  const scenes = [];
+  document.querySelectorAll('.tile.feat').forEach(tile => {
+    const id = (tile.getAttribute('aria-labelledby') || '').replace(/^t-/, ''), cfg = SCENES[id], p = P.find(x => x.id === id);
+    if (!cfg || !p) return;
+    const word = p.ghost || p.title, uid = 'mz-' + id;
+    const el = document.createElement('div'); el.className = 'mz'; el.setAttribute('aria-hidden', 'true'); el.dataset.for = id;
+    el.innerHTML = `<div class="mz-pin"><svg class="mz-svg" xmlns="${NS}"><defs><mask id="${uid}" maskUnits="userSpaceOnUse"><rect class="mz-bg" fill="#000"/><rect class="mz-open" fill="#fff" opacity="0"/><g class="mz-g" fill="#fff"></g></mask></defs><g mask="url(#${uid})"><image class="mz-im" preserveAspectRatio="xMidYMid slice"/></g><g class="mz-line" fill="none" stroke="rgba(245,220,154,.55)" stroke-width="1"></g></svg>
+      <p class="mz-kick">${esc((p.unit || '').split(',')[0])}<span>${esc(p.year || '')}</span></p><p class="mz-hint">Scroll to step inside<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 2v8M2.5 6.5 6 10l3.5-3.5"/></svg></p></div>`;
+    tile.parentNode.insertBefore(el, tile);
+    const q = s => el.querySelector(s);
+    scenes.push({el, id, word, cfg, pin: q('.mz-pin'), svg: q('.mz-svg'), mask: q('mask'), bg: q('.mz-bg'), open: q('.mz-open'), g: q('.mz-g'), line: q('.mz-line'), im: q('.mz-im'), kick: q('.mz-kick'), hint: q('.mz-hint'), near: false, cur: null, L: null});
+  });
+  if (!scenes.length) return;
+
+  /* find the point inside the letters that sits deepest in a stroke (two-pass distance map on a small canvas),
+     so the dive always lands inside a letter and the render fills the screen */
+  function focal(lines, F0) {
+    const c = document.createElement('canvas'), x = c.getContext('2d');
+    x.font = `${WT} ${F0}px ${FONT}`;
+    const ws = lines.map(l => x.measureText(l).width), LH = 0.92 * F0, A = 0.74 * F0, pad = Math.round(F0 * 0.2);
+    const cw = Math.ceil(Math.max(...ws) + pad * 2), ch = Math.ceil(A + (lines.length - 1) * LH + 0.26 * F0 + pad * 2);
+    c.width = cw; c.height = ch; x.font = `${WT} ${F0}px ${FONT}`; x.textAlign = 'center'; x.textBaseline = 'alphabetic'; x.fillStyle = '#fff';
+    lines.forEach((l, i) => x.fillText(l, cw / 2, pad + A + i * LH));
+    const a = x.getImageData(0, 0, cw, ch).data, n = cw * ch, d = new Float32Array(n), BIG = 1e6, S = Math.SQRT2;
+    for (let i = 0; i < n; i++) d[i] = a[i * 4 + 3] > 127 ? BIG : 0;
+    for (let y = 0; y < ch; y++) for (let X = 0; X < cw; X++) { const i = y * cw + X; if (!d[i]) continue; let v = d[i];
+      if (X > 0) v = Math.min(v, d[i - 1] + 1); if (y > 0) { v = Math.min(v, d[i - cw] + 1); if (X > 0) v = Math.min(v, d[i - cw - 1] + S); if (X < cw - 1) v = Math.min(v, d[i - cw + 1] + S); } d[i] = v; }
+    for (let y = ch - 1; y >= 0; y--) for (let X = cw - 1; X >= 0; X--) { const i = y * cw + X; if (!d[i]) continue; let v = d[i];
+      if (X < cw - 1) v = Math.min(v, d[i + 1] + 1); if (y < ch - 1) { v = Math.min(v, d[i + cw] + 1); if (X < cw - 1) v = Math.min(v, d[i + cw + 1] + S); if (X > 0) v = Math.min(v, d[i + cw - 1] + S); } d[i] = v; }
+    let best = 0, bs = -1, bd = 0; const cx = cw / 2, cy = ch / 2;
+    for (let i = 0; i < n; i++) { if (!d[i]) continue; const X = i % cw, y = (i / cw) | 0, s = d[i] * (1 - 0.45 * Math.abs(X - cx) / cx - 0.15 * Math.abs(y - cy) / cy); if (s > bs) { bs = s; best = i; bd = d[i]; } }
+    return {ws, cw, ch, pad, A, LH, fx: best % cw, fy: (best / cw) | 0, fd: bd};
+  }
+  function layout(s) {
+    const W = s.pin.clientWidth, H = s.pin.clientHeight; if (!W || !H) return;
+    const portrait = H > W * 1.05, lines = portrait && /\s/.test(s.word) ? s.word.split(/\s+/) : [s.word];
+    const F0 = 150, m = focal(lines, F0);
+    const k = Math.min((W * (portrait ? 0.84 : 0.8)) / Math.max(...m.ws), (H * (portrait ? 0.36 : 0.44)) / (m.A + (lines.length - 1) * m.LH + 0.12 * F0));
+    const FS = F0 * k, blockH = (m.A + (lines.length - 1) * m.LH + 0.12 * F0) * k, top = (H - blockH) / 2;
+    const toX = X => W / 2 + (X - m.cw / 2) * k, toY = y => top + (y - m.pad) * k;
+    [s.bg, s.open].forEach(r => { r.setAttribute('width', W); r.setAttribute('height', H); });
+    s.mask.setAttribute('x', 0); s.mask.setAttribute('y', 0); s.mask.setAttribute('width', W); s.mask.setAttribute('height', H);
+    s.svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+    const txt = lines.map((l, i) => `<text x="${(W / 2).toFixed(1)}" y="${(top + (m.A + i * m.LH) * k).toFixed(1)}" text-anchor="middle" font-family='${FONT}' font-weight="${WT}" font-size="${FS.toFixed(2)}">${esc(l)}</text>`).join('');
+    s.g.innerHTML = txt; s.line.innerHTML = txt;
+    const fx = toX(m.fx), fy = toY(m.fy), R = Math.max(2, m.fd * k);
+    const maxW = Math.max(...m.ws) * k, left = W / 2 - maxW / 2, right = W / 2 + maxW / 2;
+    s.L = {W, H, fx, fy, Smax: Math.min(600, 1.12 * Math.hypot(W, H) / 2 / R)};
+    s.kick.style.left = left.toFixed(1) + 'px'; s.kick.style.top = (top - 12).toFixed(1) + 'px';
+    s.hint.style.right = (W - right).toFixed(1) + 'px'; s.hint.style.top = (top + blockH + 14).toFixed(1) + 'px';
+    s.im.setAttribute('width', W); s.im.setAttribute('height', H);
+    s.cur = null; draw(s, true);
+  }
+  const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+  const io3 = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+  function draw(s, force) {
+    if (!s.L) return false;
+    const r = s.el.getBoundingClientRect(), Z = Math.max(1, s.el.offsetHeight - s.pin.offsetHeight);
+    const target = clamp(-r.top / Z, 0, 1);
+    s.cur = s.cur === null || force ? target : s.cur + (target - s.cur) * 0.2;
+    if (Math.abs(target - s.cur) < 0.0004) s.cur = target;
+    const p = s.cur, {W, H, fx, fy, Smax} = s.L;
+    const t = clamp((p - 0.06) / 0.74, 0, 1), sc = Math.exp(Math.log(Smax) * Math.pow(t, 1.55)), e = io3(t);
+    const tf = `translate(${(fx + (W / 2 - fx) * e).toFixed(2)} ${(fy + (H / 2 - fy) * e).toFixed(2)}) scale(${sc.toFixed(4)}) translate(${(-fx).toFixed(2)} ${(-fy).toFixed(2)})`;
+    s.g.setAttribute('transform', tf); s.line.setAttribute('transform', tf);
+    s.line.style.opacity = (1 - clamp(t / 0.12, 0, 1)).toFixed(3);
+    s.open.setAttribute('opacity', clamp((t - 0.72) / 0.28, 0, 1).toFixed(3));
+    const z = 1.16 - 0.16 * (1 - Math.pow(1 - clamp(p / 0.9, 0, 1), 2));
+    s.im.setAttribute('transform', `translate(${(W / 2).toFixed(1)} ${(H / 2).toFixed(1)}) scale(${z.toFixed(4)}) translate(${(-W / 2).toFixed(1)} ${(-H / 2).toFixed(1)})`);
+    const ui = (1 - clamp(p / 0.1, 0, 1)).toFixed(3); s.kick.style.opacity = ui; s.hint.style.opacity = ui;
+    s.el.classList.toggle('full', t >= 1);
+    return s.cur !== target;
+  }
+  let raf = 0;
+  const tick = () => { raf = 0; let more = false; for (const s of scenes) if (s.near && draw(s)) more = true; if (more) raf = requestAnimationFrame(tick); };
+  const kick = () => { if (!raf) raf = requestAnimationFrame(tick); };
+  addEventListener('scroll', kick, {passive: true});
+  const src = s => `img/${s.cfg.img}${s.cfg.sm && innerWidth * Math.min(2, devicePixelRatio || 1) <= 1400 ? '-sm' : ''}.jpg`;
+  const near = new IntersectionObserver(es => es.forEach(en => { const s = scenes.find(x => x.el === en.target); if (!s) return; s.near = en.isIntersecting;
+    if (s.near && !s.im.getAttribute('href')) s.im.setAttribute('href', src(s)); if (s.near) { if (!s.L) layout(s); kick(); } }), {rootMargin: '120% 0px 120% 0px'});
+  const build = () => { scenes.forEach(s => { s.L = null; if (s.near) layout(s); }); kick(); };
+  (document.fonts && document.fonts.load ? document.fonts.load(`${WT} 150px Newsreader`).catch(() => {}) : Promise.resolve()).then(() => { scenes.forEach(s => near.observe(s.el)); });
+  let rw = innerWidth, rh = innerHeight;
+  addEventListener('resize', () => { if (innerWidth === rw && Math.abs(innerHeight - rh) < 120) return; rw = innerWidth; rh = innerHeight; clearTimeout(build.t); build.t = setTimeout(build, 150); });
+})();
+
 document.getElementById('rail-college').innerHTML = P.filter(p => p.group === 'college').map(cardHTML).join('');
 
 const mqItems = P.map(p => `<a href="#${p.id}">${esc(p.title)}</a><i aria-hidden="true"></i>`).join('');
